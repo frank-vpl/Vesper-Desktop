@@ -50,32 +50,47 @@ fn backup(mut cx: Cx, restore: bool, pass: Zeroizing<String>) {
     });
 }
 fn vault_password(mut cx: Cx, enable: bool, pass: Zeroizing<String>) {
-    let Some(store) = cx.store.write().take() else {
+    // The store stays in its signal (shared Arc) for the whole operation.
+    // Taking it out flipped the app to the unlock screen, unmounted this
+    // dialog and cancelled the async task, leaving "Working..." forever.
+    let Some(store) = cx.store.peek().clone() else {
+        cx.msg("operation_failed");
         return;
     };
     let mut data = cx.vault.peek().clone();
     data.preferences.vault_password = enable;
     cx.busy.set(true);
     spawn(async move {
-        // Return the store either way so a failure never strands the vault.
         let result = worker(move || {
-            let mut store = store;
-            let r = store.rekey(&data, enable.then_some(pass.as_str()));
-            Ok((store, data, r))
+            let mut store = store
+                .lock()
+                .map_err(|_| anyhow::anyhow!("operation_failed"))?;
+            if enable {
+                store.rekey(&data, Some(pass.as_str()))?;
+            } else {
+                // Disabling requires the current passphrase first.
+                storage::verify_password(store.path(), &pass)
+                    .map_err(|_| anyhow::anyhow!("wrong_passphrase"))?;
+                store.rekey(&data, None)?;
+            }
+            Ok(())
         })
         .await;
         cx.busy.set(false);
         match result {
-            Ok((store, data, Ok(()))) => {
-                cx.store.set(Some(store));
-                cx.vault.set(data);
-                cx.show(Dialog::None);
-                cx.msg("success");
+            Ok(()) => {
+                // Commit the preference against current data so concurrent
+                // session records are preserved and the file agrees.
+                if cx.commit(|v| v.preferences.vault_password = enable) {
+                    cx.show(Dialog::None);
+                    cx.msg(if enable {
+                        "vault_password_enabled"
+                    } else {
+                        "vault_password_disabled"
+                    });
+                }
             }
-            Ok((store, _, Err(_))) => {
-                cx.store.set(Some(store));
-                cx.msg("operation_failed");
-            }
+            Err(e) if e.to_string() == "wrong_passphrase" => cx.msg("wrong_passphrase"),
             Err(_) => cx.msg("operation_failed"),
         }
     });
@@ -594,7 +609,7 @@ pub(super) fn Modal() -> Element {
                                 variant: Outline,
                                 onclick: move |_| {
                                     if let Dialog::Public(text) = &*cx.dialog.peek() {
-                                        clipboard(text)
+                                        clipboard(cx, text, "public_key_copied")
                                     }
                                 },
                                 "{cx.t(\"copy_public_key\")}"
@@ -631,10 +646,16 @@ pub(super) fn Modal() -> Element {
                         },
                         Dialog::Vault(enable) => rsx! {
                             if enable {
+                                // Entry screen like the unlock gate: new
+                                // passphrase plus its repeat, validated on submit.
+                                div { class: "tile",
+                                    Icon { name: "lock-keyhole" }
+                                }
                                 p { "{cx.t(\"vault_password_detail\")}" }
                                 label {
                                     "{cx.t(\"passphrase\")}"
                                     input {
+                                        autofocus: true,
                                         r#type: "password",
                                         autocomplete: "new-password",
                                         name: "pass",
@@ -649,10 +670,22 @@ pub(super) fn Modal() -> Element {
                                         autocomplete: "new-password",
                                         name: "confirm",
                                         required: true,
+                                        placeholder: "{cx.t(\"repeat_password\")}",
                                     }
                                 }
                             } else {
                                 p { "{cx.t(\"vault_password_off_detail\")}" }
+                                label {
+                                    "{cx.t(\"current_passphrase\")}"
+                                    input {
+                                        autofocus: true,
+                                        r#type: "password",
+                                        autocomplete: "current-password",
+                                        name: "pass",
+                                        required: true,
+                                        placeholder: "{cx.t(\"passphrase\")}",
+                                    }
+                                }
                             }
                         },
                         Dialog::Confirm(k, _) => rsx! {

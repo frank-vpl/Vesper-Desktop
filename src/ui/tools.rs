@@ -77,10 +77,7 @@ pub(super) fn Toolkit() -> Element {
                                         Action {
                                             title: cx.t("copy_public_key"),
                                             icon: "copy",
-                                            onclick: move |_| {
-                                                clipboard(&pk);
-                                                cx.msg("public_key_copied")
-                                            },
+                                            onclick: move |_| clipboard(cx, &pk, "public_key_copied"),
                                         }
                                     }
                                     Action {
@@ -122,7 +119,7 @@ pub(super) fn Toolkit() -> Element {
                                     Action {
                                         icon: "copy",
                                         title: cx.t("copy"),
-                                        onclick: move |_| clipboard(&cmd),
+                                        onclick: move |_| clipboard(cx, &cmd, "copied"),
                                     }
                                     Action {
                                         icon: "pencil",

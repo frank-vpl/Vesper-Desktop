@@ -6,13 +6,13 @@ fn load_metrics(
     login: Login,
     mut sample: Signal<Option<Metrics>>,
     mut busy: Signal<bool>,
-    mut failed: Signal<bool>,
+    mut failed: Signal<String>,
 ) {
     if *busy.peek() {
         return;
     }
     busy.set(true);
-    failed.set(false);
+    failed.set(String::new());
     spawn(async move {
         // Same read-only probe and parsed dashboard as Android; the last
         // good sample stays on screen when a refresh fails.
@@ -23,7 +23,9 @@ fn load_metrics(
         .await
         {
             Ok(m) => sample.set(Some(m)),
-            Err(_) => failed.set(true),
+            // Meaningful detail: localized fault keys, else the exact
+            // channel/exec/exit reason from the metrics probe.
+            Err(e) => failed.set(e.to_string()),
         }
         busy.set(false);
     });
@@ -122,7 +124,7 @@ pub(super) fn Panels(
     });
     let sample = use_signal(|| None::<Metrics>);
     let m_busy = use_signal(|| false);
-    let m_failed = use_signal(|| false);
+    let m_failed = use_signal(String::new);
     let mut q = use_signal(String::new);
     let mut b = Browser {
         dir: use_signal(Listing::default),
@@ -186,9 +188,13 @@ pub(super) fn Panels(
                         "{cx.t(\"refresh\")}"
                     }
                 }
-                if (m_failed)() {
+                if !m_failed.read().is_empty() {
                     div { class: "entry error",
-                        span { "{cx.t(\"operation_failed\")}" }
+                        span {
+                            "{cx.t(\"metrics_failed\")}"
+                            " "
+                            code { dir: "ltr", "{cx.t(&m_failed.read())}" }
+                        }
                         div { class: "push" }
                         Button {
                             variant: Outline,

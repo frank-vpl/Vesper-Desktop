@@ -2,6 +2,18 @@
 
 All notable changes to Vesper VPS Desktop are documented here.
 
+## [0.2.1] - 2026-12-28
+
+### Added
+
+- Toast notifications for copy actions (snippets, public keys and terminal selection), localized in all 8 languages, with a failure toast when copying does not succeed.
+- Re-enabling the vault password uses an entry screen asking for the new passphrase and its repeat; disabling asks for the current passphrase.
+
+### Fixed
+
+- Disabling or enabling the vault password no longer strands the app on the unlock screen with an endless “Working…” indicator; the vault stays open during rekeying, errors recover in place, and data is preserved.
+- Metrics loads on servers where the terminal and SFTP already connect: the probe script is line-ending-normalized and run through `sh -c` exactly like Android, and failures now show the exact channel/exec/exit detail with retry, keeping the last good sample.
+
 ## [0.2.0] - 2026-12-28
 
 ### Added

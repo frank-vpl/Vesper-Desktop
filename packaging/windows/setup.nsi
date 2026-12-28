@@ -2,7 +2,7 @@ Unicode True
 !ifndef ROOT
   !define ROOT "..\.."
 !endif
-!define VERSION "0.2.0"
+!define VERSION "0.2.1"
 !include MUI2.nsh
 !include x64.nsh
 Name "Vesper VPS"

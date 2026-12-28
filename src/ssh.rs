@@ -248,17 +248,59 @@ fn run(
     }
     Ok(())
 }
+/// Same fixed probe as Android, wrapped in `sh -c '...'` exactly like the
+/// Android client. Line endings are normalized first: a Windows checkout
+/// with autocrlf would otherwise embed CRLF in the script, the remote shell
+/// would run commands with a trailing carriage return, and the final
+/// `vesper_end=1` marker would never match.
+pub fn metrics_command() -> String {
+    let script = include_str!("../assets/server_metrics.sh").replace("\r\n", "\n");
+    format!("sh -c '{}'", script.replace('\'', "'\\''"))
+}
 pub fn metrics(s: &Session) -> anyhow::Result<String> {
-    let mut ch = s.channel_session()?;
-    ch.exec(include_str!("../assets/server_metrics.sh"))?;
+    let mut ch = s
+        .channel_session()
+        .map_err(|e| anyhow::anyhow!("metrics channel: {e}"))?;
+    ch.exec(&metrics_command())
+        .map_err(|e| anyhow::anyhow!("metrics exec: {e}"))?;
     let mut data = String::new();
-    ch.take(65536).read_to_string(&mut data)?;
-    anyhow::ensure!(data.lines().any(|l| l == "vesper_end=1"));
+    Read::take(&mut ch, 65536)
+        .read_to_string(&mut data)
+        .map_err(|e| anyhow::anyhow!("metrics read: {e}"))?;
+    let _ = ch.wait_eof();
+    let _ = ch.wait_close();
+    if !data
+        .lines()
+        .any(|l| l.trim_end_matches('\r') == "vesper_end=1")
+    {
+        let mut err = String::new();
+        let _ = ch.stderr().take(512).read_to_string(&mut err);
+        let detail = err.lines().next().unwrap_or("").trim();
+        anyhow::bail!(
+            "metrics incomplete (exit {}): {}",
+            ch.exit_status()
+                .map(|c| c.to_string())
+                .unwrap_or_else(|_| "?".into()),
+            if detail.is_empty() {
+                "no output from server"
+            } else {
+                detail
+            }
+        );
+    }
     Ok(data)
 }
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn metrics_command_is_posix_sh_without_crlf() {
+        let cmd = metrics_command();
+        assert!(cmd.starts_with("sh -c '"));
+        assert!(cmd.ends_with('\''));
+        assert!(!cmd.contains('\r'));
+        assert!(cmd.contains("vesper_end=1"));
+    }
     #[test]
     fn pins_are_mandatory() {
         let p = Pin {

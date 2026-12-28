@@ -43,9 +43,10 @@ root.addEventListener('wheel',e=>{
  if(e.ctrlKey||e.metaKey){e.stopImmediatePropagation();e.preventDefault();send({type:"zoom",delta:e.deltaY>0?-1:1})}
 },{capture:true,passive:false});
 function copy(){
- if(!term.hasSelection())return;
+ if(!term.hasSelection()){send({type:'copied',data:'0'});return}
  const tmp=document.createElement("textarea");tmp.value=term.getSelection();document.body.appendChild(tmp);
- tmp.select();document.execCommand("copy");tmp.remove();term.focus();
+ tmp.select();let ok=false;try{ok=document.execCommand("copy")}catch(e){ok=false}tmp.remove();term.focus();
+ send({type:'copied',data:ok?'1':'0'});
 }
 term.attachCustomKeyEventHandler(e=>{
  if(e.type==="keydown"&&(e.metaKey||e.ctrlKey&&e.shiftKey)&&e.code==="KeyC"){e.preventDefault();copy();return false}

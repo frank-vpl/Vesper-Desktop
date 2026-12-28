@@ -62,6 +62,11 @@ fn mount(mut cx: Cx, mut view: View, key: String, login: Login) {
                         send(cx, &uid, b)
                     }
                 }
+                Some("copied") => cx.msg(if text == "1" {
+                    "output_copied"
+                } else {
+                    "copy_failed"
+                }),
                 Some("paste") => {
                     if text.len() > 32768 {
                         cx.msg("input_too_long")

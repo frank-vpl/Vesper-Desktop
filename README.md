@@ -30,6 +30,7 @@
 - **Real SSH sessions** — multiple sessions, password and private-key authentication, strict host-key verification with first-use fingerprint confirmation
 - **Terminal + SFTP** — xterm.js terminal with search and snippets, plus SFTP browsing, upload, download, rename, copy, move and delete
 - **Encrypted vault** — passphrase-protected credentials, RSA key generation and encrypted backup import/export compatible with Vesper VPS for Android
+- Toast confirmation for copy actions such as snippets, public keys and terminal selection
 - **No account, no ads, no analytics, no cloud** — your servers and secrets stay on your computer
 - **8 languages** — English, Persian and Arabic with RTL, Simplified Chinese, Russian, Turkish, German and French
 - **43 terminal themes** — light and dark palettes with live appearance settings and hide-IP masking for host lists

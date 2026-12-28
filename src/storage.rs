@@ -158,6 +158,9 @@ impl Store {
     pub fn save(&self, v: &Vault) -> Result<()> {
         self.write(v, false)
     }
+    pub fn path(&self) -> &Path {
+        &self.file
+    }
     /// Open without a passphrase using the device key stored beside the vault.
     /// Only possible after the user disables the vault password in Settings.
     pub fn open_auto(file: PathBuf) -> Result<(Store, Vault)> {
@@ -176,8 +179,10 @@ impl Store {
         let mut key = Zeroizing::new([0; 32]);
         key.copy_from_slice(&decoded);
         let data = read_bounded(File::open(&file)?)?;
+        // The key file is the authority: a crash between rekeying and saving
+        // the preference must not strand a vault that the device key opens.
+        // The UI reconciles preferences.vault_password after auto-open.
         let v = decode_key(&data, DEVICE, &key)?;
-        ensure!(!v.preferences.vault_password);
         Ok((
             Store {
                 header: data[..DEVICE.len() + 16].to_vec(),
@@ -223,6 +228,13 @@ impl Store {
         }
         Ok(())
     }
+}
+/// Verify the current passphrase against the vault file without opening a
+/// second Store (the running app already holds the file lock).
+pub fn verify_password(file: &Path, password: &str) -> Result<()> {
+    let data = read_bounded(File::open(file)?)?;
+    decode(&data, DEVICE, password)?;
+    Ok(())
 }
 pub fn export(file: &Path, mut v: Vault, password: &str) -> Result<()> {
     ensure!(password.chars().count() >= 12);
@@ -335,6 +347,22 @@ mod tests {
         assert!(Store::open_auto(f.clone()).is_err());
         assert!(Store::open(f.clone(), PASS, false).is_err());
         assert!(Store::open(f, "a brand new passphrase", false).is_ok());
+        Ok(())
+    }
+    #[test]
+    fn verify_and_auto_open_recovery() -> Result<()> {
+        let tmp = tempfile::tempdir()?;
+        let f = tmp.path().join("v");
+        let (mut store, v) = Store::open(f.clone(), PASS, true)?;
+        assert!(verify_password(&f, PASS).is_ok());
+        assert!(verify_password(&f, "wrong passphrase here").is_err());
+        // Disable, then simulate a crash before the preference was saved:
+        // the file still says vault_password=true but the device key opens it.
+        store.rekey(&v, None)?;
+        drop(store);
+        let (store, v) = Store::open_auto(f.clone())?;
+        assert!(v.preferences.vault_password);
+        drop(store);
         Ok(())
     }
     #[test]

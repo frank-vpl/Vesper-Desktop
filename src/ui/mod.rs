@@ -1,6 +1,9 @@
 use base64::{Engine, engine::general_purpose::STANDARD};
 use dioxus::prelude::*;
-use std::{collections::HashMap, sync::LazyLock};
+use std::{
+    collections::HashMap,
+    sync::{Arc, LazyLock, Mutex},
+};
 use vesper_desktop::{
     domain::{self, Credential, Host, Pin, Preferences, SYSTEMS, Snippet, THEMES, Vault, id},
     files,
@@ -58,7 +61,7 @@ struct Tab {
 }
 #[derive(Clone, Copy)]
 struct Cx {
-    store: Signal<Option<Store>>,
+    store: Signal<Option<Arc<Mutex<Store>>>>,
     vault: Signal<Vault>,
     page: Signal<&'static str>,
     group: Signal<String>,
@@ -83,16 +86,28 @@ impl Cx {
         self.dialog.set(d);
     }
     fn msg(mut self, k: &str) {
-        self.notice.set(self.t(k));
+        // Toast: show, then auto-dismiss unless a newer toast replaced it.
+        let text = self.t(k);
+        self.notice.set(text.clone());
+        spawn(async move {
+            let _ = worker(move || {
+                std::thread::sleep(std::time::Duration::from_millis(3500));
+                Ok(())
+            })
+            .await;
+            if *self.notice.peek() == text {
+                self.notice.set(String::new());
+            }
+        });
     }
     fn commit(mut self, f: impl FnOnce(&mut Vault)) -> bool {
         let mut copy = self.vault.peek().clone();
         f(&mut copy);
-        let ok = self
-            .store
-            .peek()
-            .as_ref()
-            .is_some_and(|s| s.save(&copy).is_ok());
+        let ok = self.store.peek().as_ref().is_some_and(|s| {
+            s.lock()
+                .map(|store| store.save(&copy).is_ok())
+                .unwrap_or(false)
+        });
         if ok {
             self.vault.set(copy);
         } else {
@@ -327,8 +342,14 @@ fn Unlock() -> Element {
                 cx.busy.set(false);
                 if let Ok((s, v)) = r {
                     cx.notice.set(String::new());
+                    let reconcile = v.preferences.vault_password;
                     cx.vault.set(v);
-                    cx.store.set(Some(s));
+                    cx.store.set(Some(Arc::new(Mutex::new(s))));
+                    if reconcile {
+                        // Crash recovery: device key opened the vault, so the
+                        // stored preference must agree that no password is set.
+                        cx.commit(|v| v.preferences.vault_password = false);
+                    }
                 }
             });
         }
@@ -376,7 +397,7 @@ fn Unlock() -> Element {
                                 Ok((s, v)) => {
                                     cx.notice.set(String::new());
                                     cx.vault.set(v);
-                                    cx.store.set(Some(s));
+                                    cx.store.set(Some(Arc::new(Mutex::new(s))));
                                 }
                                 Err(_) => {
                                     cx.msg(

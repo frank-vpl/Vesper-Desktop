@@ -97,7 +97,7 @@ impl Metrics {
     pub fn parse(output: &str) -> Result<Metrics> {
         ensure!(output.len() <= 32768, "Oversized metrics");
         let mut f: HashMap<&str, &str> = HashMap::new();
-        for line in output.lines() {
+        for line in output.lines().map(|l| l.trim_end_matches('\r')) {
             let Some(split) = line.find('=') else {
                 continue;
             };
@@ -314,6 +314,8 @@ last=200 0 200 1500 100 0 0 0\nlast_time=1001\nlast_rx=3000\nlast_tx=6000\nvespe
         assert!(Metrics::parse("os=Linux\n").is_err());
         assert!(Metrics::parse("vesper_end=1\n").is_err());
         assert_eq!(number("1e5"), -1.0);
+        // CRLF output (Windows checkout / remote shell) parses identically.
+        assert!(Metrics::parse(&SAMPLE.replace('\n', "\r\n")).is_ok());
         assert_eq!(bytes(1536.0), "1.5 KiB");
         assert_eq!(uptime(90061, "d"), "1 d  01:01:01");
     }

@@ -251,7 +251,14 @@
     "vault_password": "Vault password",
     "vault_password_detail": "Require a passphrase when Vesper opens. Recommended.",
     "vault_password_off_detail": "Anyone who can use this device account can open Vesper and its stored hosts and credentials without a passphrase. The vault file stays encrypted with a device key stored beside it.",
-    "set_vault_password": "Set vault passphrase"
+    "set_vault_password": "Set vault passphrase",
+    "copied": "Copied",
+    "copy_failed": "Copy failed",
+    "wrong_passphrase": "Wrong passphrase. The vault password was not changed.",
+    "current_passphrase": "Current passphrase",
+    "metrics_failed": "Metrics failed:",
+    "vault_password_enabled": "Vault password enabled",
+    "vault_password_disabled": "Vault password disabled. Vesper will open without a passphrase."
   },
   "fa": {
     "app_name": "Vesper VPS",
@@ -505,7 +512,14 @@
     "vault_password": "رمز ورود خزانه",
     "vault_password_detail": "هنگام باز شدن Vesper عبارت عبور بخواه. پیشنهاد می‌شود.",
     "vault_password_off_detail": "هر کسی که به حساب کاربری این دستگاه دسترسی داشته باشد می‌تواند بدون عبارت عبور Vesper و سرورها و اطلاعات ورود ذخیره‌شده را باز کند. فایل خزانه با کلید دستگاهی که کنار آن ذخیره می‌شود رمزنگاری‌شده می‌ماند.",
-    "set_vault_password": "تنظیم عبارت عبور خزانه"
+    "set_vault_password": "تنظیم عبارت عبور خزانه",
+    "copied": "کپی شد",
+    "copy_failed": "کپی نشد",
+    "wrong_passphrase": "رمز اشتباه است؛ رمز خزانه تغییر نکرد.",
+    "current_passphrase": "رمز فعلی خزانه",
+    "metrics_failed": "Metrics ناموفق بود:",
+    "vault_password_enabled": "رمز ورود خزانه فعال شد",
+    "vault_password_disabled": "رمز ورود خزانه غیرفعال شد؛ Vesper بدون رمز باز می‌شود."
   },
   "ar": {
     "app_name": "Vesper VPS",
@@ -759,7 +773,14 @@
     "vault_password": "كلمة مرور الخزنة",
     "vault_password_detail": "اطلب عبارة مرور عند فتح Vesper. موصى به.",
     "vault_password_off_detail": "يمكن لأي شخص يستطيع استخدام حساب هذا الجهاز فتح Vesper وخوادمه وبيانات الاعتماد المخزنة دون عبارة مرور. يبقى ملف الخزنة مشفرًا بمفتاح جهاز محفوظ بجانبه.",
-    "set_vault_password": "تعيين عبارة مرور الخزنة"
+    "set_vault_password": "تعيين عبارة مرور الخزنة",
+    "copied": "تم النسخ",
+    "copy_failed": "فشل النسخ",
+    "wrong_passphrase": "عبارة المرور خاطئة؛ لم تتغير كلمة مرور الخزنة.",
+    "current_passphrase": "عبارة المرور الحالية",
+    "metrics_failed": "فشلت المقاييس:",
+    "vault_password_enabled": "تم تفعيل كلمة مرور الخزنة",
+    "vault_password_disabled": "تم تعطيل كلمة مرور الخزنة؛ سيفتح Vesper بدون عبارة مرور."
   },
   "de": {
     "app_name": "Vesper VPS",
@@ -1013,7 +1034,14 @@
     "vault_password": "Tresorpasswort",
     "vault_password_detail": "Beim Öffnen von Vesper eine Passphrase verlangen. Empfohlen.",
     "vault_password_off_detail": "Jede Person mit Zugriff auf dieses Gerätekonto kann Vesper sowie gespeicherte Hosts und Zugangsdaten ohne Passphrase öffnen. Die Tresordatei bleibt mit einem daneben gespeicherten Geräteschlüssel verschlüsselt.",
-    "set_vault_password": "Tresor-Passphrase festlegen"
+    "set_vault_password": "Tresor-Passphrase festlegen",
+    "copied": "Kopiert",
+    "copy_failed": "Kopieren fehlgeschlagen",
+    "wrong_passphrase": "Falsche Passphrase. Das Tresorpasswort wurde nicht geändert.",
+    "current_passphrase": "Aktuelle Passphrase",
+    "metrics_failed": "Metriken fehlgeschlagen:",
+    "vault_password_enabled": "Tresorpasswort aktiviert",
+    "vault_password_disabled": "Tresorpasswort deaktiviert. Vesper öffnet ohne Passphrase."
   },
   "ru": {
     "app_name": "Vesper VPS",
@@ -1267,7 +1295,14 @@
     "vault_password": "Пароль хранилища",
     "vault_password_detail": "Запрашивать парольную фразу при открытии Vesper. Рекомендуется.",
     "vault_password_off_detail": "Любой, кто может пользоваться учётной записью этого устройства, сможет открыть Vesper, сохранённые хосты и учётные данные без парольной фразы. Файл хранилища остаётся зашифрованным ключом устройства, хранящимся рядом.",
-    "set_vault_password": "Задать парольную фразу хранилища"
+    "set_vault_password": "Задать парольную фразу хранилища",
+    "copied": "Скопировано",
+    "copy_failed": "Не удалось скопировать",
+    "wrong_passphrase": "Неверная парольная фраза. Пароль хранилища не изменён.",
+    "current_passphrase": "Текущая парольная фраза",
+    "metrics_failed": "Не удалось получить метрики:",
+    "vault_password_enabled": "Пароль хранилища включён",
+    "vault_password_disabled": "Пароль хранилища отключён. Vesper откроется без парольной фразы."
   },
   "tr": {
     "app_name": "Vesper VPS",
@@ -1521,7 +1556,14 @@
     "vault_password": "Kasa parolası",
     "vault_password_detail": "Vesper açılırken parola iste. Önerilir.",
     "vault_password_off_detail": "Bu cihaz hesabını kullanabilen herkes Vesper'ı ve kayıtlı sunucular ile kimlik bilgilerini parola olmadan açabilir. Kasa dosyası, yanında saklanan bir cihaz anahtarıyla şifreli kalır.",
-    "set_vault_password": "Kasa parolasını ayarla"
+    "set_vault_password": "Kasa parolasını ayarla",
+    "copied": "Kopyalandı",
+    "copy_failed": "Kopyalama başarısız",
+    "wrong_passphrase": "Parola yanlış. Kasa parolası değiştirilmedi.",
+    "current_passphrase": "Mevcut parola",
+    "metrics_failed": "Metrikler başarısız:",
+    "vault_password_enabled": "Kasa parolası etkinleştirildi",
+    "vault_password_disabled": "Kasa parolası devre dışı. Vesper parolasız açılacak."
   },
   "fr": {
     "app_name": "Vesper VPS",
@@ -1775,7 +1817,14 @@
     "vault_password": "Mot de passe du coffre",
     "vault_password_detail": "Demander une phrase secrète à l'ouverture de Vesper. Recommandé.",
     "vault_password_off_detail": "Toute personne pouvant utiliser le compte de cet appareil peut ouvrir Vesper ainsi que les hôtes et identifiants enregistrés sans phrase secrète. Le fichier du coffre reste chiffré avec une clé d'appareil stockée à côté.",
-    "set_vault_password": "Définir la phrase secrète du coffre"
+    "set_vault_password": "Définir la phrase secrète du coffre",
+    "copied": "Copié",
+    "copy_failed": "Échec de la copie",
+    "wrong_passphrase": "Phrase secrète incorrecte. Le mot de passe du coffre n’a pas été modifié.",
+    "current_passphrase": "Phrase secrète actuelle",
+    "metrics_failed": "Échec des métriques :",
+    "vault_password_enabled": "Mot de passe du coffre activé",
+    "vault_password_disabled": "Mot de passe du coffre désactivé. Vesper s’ouvrira sans phrase secrète."
   },
   "zh": {
     "app_name": "Vesper VPS",
@@ -2029,6 +2078,13 @@
     "vault_password": "保险库密码",
     "vault_password_detail": "打开 Vesper 时要求输入密码短语。推荐。",
     "vault_password_off_detail": "任何能使用此设备账户的人都可以在没有密码短语的情况下打开 Vesper 及其保存的主机和凭据。保险库文件仍使用存储在其旁边的设备密钥加密。",
-    "set_vault_password": "设置保险库密码短语"
+    "set_vault_password": "设置保险库密码短语",
+    "copied": "已复制",
+    "copy_failed": "复制失败",
+    "wrong_passphrase": "密码短语错误，保险库密码未更改。",
+    "current_passphrase": "当前密码短语",
+    "metrics_failed": "指标获取失败：",
+    "vault_password_enabled": "保险库密码已启用",
+    "vault_password_disabled": "保险库密码已禁用，Vesper 将无需密码打开。"
   }
 }

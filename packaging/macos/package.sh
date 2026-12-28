@@ -10,7 +10,7 @@ mkdir -p "$app/MacOS" "$app/Resources"
 lipo -create target/{x86_64,aarch64}-apple-darwin/release/vesper-desktop -output "$app/MacOS/vesper-desktop"
 cp LICENSE assets/*-LICENSE "$app/Resources/"
 cat > "$app/Info.plist" <<'PLIST'
-<plist version="1.0"><dict><key>CFBundleIdentifier</key><string>io.vesper.vps.desktop</string><key>CFBundleName</key><string>Vesper VPS</string><key>CFBundleExecutable</key><string>vesper-desktop</string><key>CFBundlePackageType</key><string>APPL</string><key>CFBundleVersion</key><string>1</string><key>CFBundleShortVersionString</key><string>0.2.0</string></dict></plist>
+<plist version="1.0"><dict><key>CFBundleIdentifier</key><string>io.vesper.vps.desktop</string><key>CFBundleName</key><string>Vesper VPS</string><key>CFBundleExecutable</key><string>vesper-desktop</string><key>CFBundlePackageType</key><string>APPL</string><key>CFBundleVersion</key><string>1</string><key>CFBundleShortVersionString</key><string>0.2.1</string></dict></plist>
 PLIST
 codesign --force --sign - "Vesper VPS.app"
 hdiutil create -ov -volname "Vesper VPS" -srcfolder "Vesper VPS.app" Vesper.dmg

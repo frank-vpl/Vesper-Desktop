@@ -135,9 +135,14 @@ pub fn age(ms: i64) -> String {
         format!("{} d", mins / 1440)
     }
 }
-pub fn clipboard(s: &str) {
-    let ev = document::eval(
-        "const s=await dioxus.recv();const a=document.createElement('textarea');a.value=s;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();",
-    );
-    let _ = ev.send(s);
+/// Copy with a localized toast: success key on success, copy_failed otherwise.
+pub fn clipboard(cx: Cx, s: &str, success_key: &'static str) {
+    let text = s.to_string();
+    spawn(async move {
+        let mut ev = document::eval(
+            "const s=await dioxus.recv();let ok=false;try{const a=document.createElement('textarea');a.value=s;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();ok=document.execCommand('copy');a.remove();}catch(e){ok=false}dioxus.send(ok);",
+        );
+        let ok = ev.send(text).is_ok() && matches!(ev.recv::<bool>().await, Ok(true));
+        cx.msg(if ok { success_key } else { "copy_failed" });
+    });
 }
