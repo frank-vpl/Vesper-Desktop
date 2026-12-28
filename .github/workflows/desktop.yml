@@ -30,7 +30,7 @@ jobs:
             name: Windows x64
           - os: ubuntu-22.04
             name: Linux x86_64
-          - os: macos-15
+          - os: macos-15-intel
             name: macOS Universal
     runs-on: ${{ matrix.os }}
     steps:
@@ -86,10 +86,9 @@ jobs:
         run: |
           choco install nsis -y --no-progress
           cargo build --release --locked
-          Push-Location packaging/windows
-          & "C:\Program Files (x86)\NSIS\makensis.exe" setup.nsi
+          Get-ChildItem target/release/vesper-desktop.exe
+          & "C:\Program Files (x86)\NSIS\makensis.exe" "/DROOT=$((Get-Location).Path)" packaging/windows/setup.nsi
           if ($LASTEXITCODE -ne 0) { throw "makensis failed with exit code $LASTEXITCODE" }
-          Pop-Location
           Move-Item Vesper-Setup.exe "Vesper-Desktop-$env:VERSION-windows-x64-setup.exe"
           New-Item -ItemType Directory portable | Out-Null
           Copy-Item target/release/vesper-desktop.exe,LICENSE,assets/*-LICENSE portable/

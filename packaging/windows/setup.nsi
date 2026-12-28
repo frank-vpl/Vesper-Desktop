@@ -1,15 +1,18 @@
 Unicode True
+!ifndef ROOT
+  !define ROOT "..\.."
+!endif
 !define VERSION "0.1.0"
 !include MUI2.nsh
 !include x64.nsh
 Name "Vesper VPS"
-OutFile "../../Vesper-Setup.exe"
+OutFile "${ROOT}\Vesper-Setup.exe"
 InstallDir "$LOCALAPPDATA\Programs\Vesper VPS"
 RequestExecutionLevel user
 SetCompressor /SOLID lzma
 SetCompressorDictSize 16
-Icon "../../assets/vesper.ico"
-UninstallIcon "../../assets/vesper.ico"
+Icon "${ROOT}\assets\vesper.ico"
+UninstallIcon "${ROOT}\assets\vesper.ico"
 BrandingText "Vesper VPS by Hossein Pira"
 VIProductVersion "${VERSION}.0"
 VIAddVersionKey /LANG=1033 "ProductName" "Vesper VPS"
@@ -19,7 +22,7 @@ VIAddVersionKey /LANG=1033 "FileVersion" "${VERSION}"
 VIAddVersionKey /LANG=1033 "LegalCopyright" "Copyright Hossein Pira"
 !define MUI_ABORTWARNING
 !insertmacro MUI_PAGE_WELCOME
-!insertmacro MUI_PAGE_LICENSE "../../LICENSE"
+!insertmacro MUI_PAGE_LICENSE "${ROOT}\LICENSE"
 !insertmacro MUI_PAGE_COMPONENTS
 !insertmacro MUI_PAGE_DIRECTORY
 !insertmacro MUI_PAGE_INSTFILES
@@ -39,9 +42,9 @@ FunctionEnd
 Section "Vesper VPS" SecMain
   SectionIn RO
   SetOutPath "$INSTDIR"
-  File "../../target/release/vesper-desktop.exe"
-  File "../../LICENSE"
-  File "../../assets/*-LICENSE"
+  File "${ROOT}\target\release\vesper-desktop.exe"
+  File "${ROOT}\LICENSE"
+  File "${ROOT}\assets\*-LICENSE"
   WriteUninstaller "$INSTDIR\Uninstall.exe"
   CreateShortcut "$SMPROGRAMS\Vesper VPS.lnk" "$INSTDIR\vesper-desktop.exe"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\VesperVPS" "DisplayName" "Vesper VPS"
