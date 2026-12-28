@@ -1,7 +1,10 @@
 #![cfg_attr(target_os = "windows", windows_subsystem = "windows")]
 use base64::{Engine, engine::general_purpose::STANDARD};
 use dioxus::{
-    desktop::{Config, LogicalSize, WindowBuilder, tao::window::Icon},
+    desktop::{
+        Config, LogicalSize, WindowBuilder,
+        tao::window::{Icon, Theme},
+    },
     prelude::*,
 };
 mod ui;
@@ -20,6 +23,7 @@ fn main() {
     let icon = Icon::from_rgba(include_bytes!("../assets/window.rgba").to_vec(), 64, 64).ok();
     let window = WindowBuilder::new()
         .with_title("Vesper VPS")
+        .with_theme(Some(Theme::Dark))
         .with_content_protection(true)
         .with_window_icon(icon)
         .with_inner_size(LogicalSize::new(1280., 820.))

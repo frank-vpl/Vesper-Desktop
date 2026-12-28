@@ -568,7 +568,15 @@ pub(super) fn SessionView(uid: String, visible: bool) -> Element {
                     }
                     Button {
                         variant: Outline,
-                        onclick: move |_| review(String::new()),
+                        class: if view.editor.read().is_some() { "active" } else { "" },
+                        onclick: move |_| {
+                            if view.editor.peek().is_some() {
+                                view.editor.set(None);
+                                masked.set(false);
+                            } else {
+                                review(String::new())
+                            }
+                        },
                         Icon { name: "pencil" }
                         "{cx.t(\"command\")}"
                     }

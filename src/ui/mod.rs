@@ -45,6 +45,7 @@ enum Dialog {
     Key,
     Confirm(&'static str, String),
     Backup(bool),
+    Vault(bool),
     Public(String),
     Run(Snippet),
 }
@@ -169,6 +170,9 @@ impl Cx {
         self.vault.set(Vault::default());
     }
     fn request_lock(self) {
+        if !self.vault.peek().preferences.vault_password {
+            return;
+        }
         if self.tabs.peek().is_empty() {
             self.lock()
         } else {
@@ -201,6 +205,14 @@ pub fn App() -> Element {
     let prefs = cx.vault.read().preferences.clone();
     #[cfg(all(not(test), any(windows, target_os = "macos")))]
     dioxus::desktop::window().set_content_protection(prefs.secure_screen);
+    // Native title bar follows the app appearance, like CCloud-GUI: dark in
+    // dark mode, light in light mode, and the system choice in system mode.
+    #[cfg(not(test))]
+    dioxus::desktop::window().set_theme(match prefs.appearance.as_str() {
+        "LIGHT" => Some(dioxus::desktop::tao::window::Theme::Light),
+        "SYSTEM" => None,
+        _ => Some(dioxus::desktop::tao::window::Theme::Dark),
+    });
     let dir = if matches!(prefs.language.as_str(), "ar" | "fa") {
         "rtl"
     } else {
@@ -297,6 +309,30 @@ pub fn App() -> Element {
 fn Unlock() -> Element {
     let mut cx = use_cx();
     let create = storage::location().is_ok_and(|f| !f.exists());
+    // With the vault password disabled in Settings, open straight away with
+    // the device key; any failure falls back to the passphrase form below.
+    let mut tried = use_signal(|| false);
+    use_effect(move || {
+        if tried() {
+            return;
+        }
+        tried.set(true);
+        if let Ok(file) = storage::location()
+            && file.exists()
+            && !storage::password_required(&file)
+        {
+            cx.busy.set(true);
+            spawn(async move {
+                let r = worker(move || storage::Store::open_auto(file)).await;
+                cx.busy.set(false);
+                if let Ok((s, v)) = r {
+                    cx.notice.set(String::new());
+                    cx.vault.set(v);
+                    cx.store.set(Some(s));
+                }
+            });
+        }
+    });
     let title = if create {
         "Create your vault"
     } else {

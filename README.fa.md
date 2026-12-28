@@ -7,6 +7,8 @@
 # Vesper VPS Desktop
 
 **مدیر بومی SSH و VPS برای ویندوز، لینوکس و macOS — ناوگان سرور، ترمینال، SFTP، تونل و گاوصندوق رمزنگاری‌شدهٔ اطلاعات ورود، بدون حساب کاربری و بدون ابر.**
+- داشبورد شاخص‌های لینوکس که هنگام باز شدن بارگذاری می‌شود و مسیر SFTP به‌صورت breadcrumb قابل کلیک
+- اعتبارنامهٔ کلید خصوصی با چسباندن یا انتخاب فایل کلید؛ رمز ورود خزانه در تنظیمات قابل غیرفعال‌کردن است (پیش‌فرض فعال)
 
 [![Latest release](https://img.shields.io/github/v/release/frank-vpl/Vesper-Desktop?style=for-the-badge&label=Latest%20release&color=101719)](https://github.com/frank-vpl/Vesper-Desktop/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/frank-vpl/Vesper-Desktop/total?style=for-the-badge&label=Downloads&color=73E2BE)](https://github.com/frank-vpl/Vesper-Desktop/releases)

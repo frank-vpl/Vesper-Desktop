@@ -108,6 +108,7 @@
     "backup_password": "Backup passphrase (12+ characters)",
     "repeat_password": "Repeat passphrase",
     "choose_file": "Choose file",
+    "choose_key_file": "Choose key file",
     "working": "Working…",
     "battery": "Battery and background",
     "battery_detail": "For Xiaomi / HyperOS or other aggressive battery managers, allow background activity and keep Vesper running during active SSH sessions. Android can still stop the process.",
@@ -127,7 +128,7 @@
     "disk": "Disk",
     "uptime": "Uptime",
     "load": "Load average",
-    "metrics_detail": "Read-only Linux metrics, updated manually.",
+    "metrics_detail": "Read-only Linux metrics, loaded when opened.",
     "local_port": "Local port",
     "remote_host": "Remote host",
     "remote_port": "Remote port",
@@ -246,7 +247,11 @@
     "day_short": "d",
     "kernel": "Kernel",
     "architecture": "Architecture",
-    "lock_vault": "Lock vault"
+    "lock_vault": "Lock vault",
+    "vault_password": "Vault password",
+    "vault_password_detail": "Require a passphrase when Vesper opens. Recommended.",
+    "vault_password_off_detail": "Anyone who can use this device account can open Vesper and its stored hosts and credentials without a passphrase. The vault file stays encrypted with a device key stored beside it.",
+    "set_vault_password": "Set vault passphrase"
   },
   "fa": {
     "app_name": "Vesper VPS",
@@ -357,6 +362,7 @@
     "backup_password": "عبارت عبور پشتیبان (حداقل ۱۲ نویسه)",
     "repeat_password": "تکرار عبارت عبور",
     "choose_file": "انتخاب فایل",
+    "choose_key_file": "انتخاب فایل کلید",
     "working": "در حال انجام…",
     "battery": "باتری و پس‌زمینه",
     "battery_detail": "در گوشی‌های شیائومی / HyperOS یا مدیریت باتری سخت‌گیرانه، فعالیت پس‌زمینه را مجاز کنید و هنگام SSH برنامه Vesper را فعال نگه دارید. اندروید همچنان می‌تواند فرایند را متوقف کند.",
@@ -376,7 +382,7 @@
     "disk": "دیسک",
     "uptime": "زمان کارکرد",
     "load": "میانگین بار",
-    "metrics_detail": "شاخص‌های فقط‌خواندنی لینوکس با به‌روزرسانی دستی.",
+    "metrics_detail": "شاخص‌های فقط‌خواندنی لینوکس که هنگام باز شدن بارگذاری می‌شوند.",
     "local_port": "پورت محلی",
     "remote_host": "میزبان راه دور",
     "remote_port": "پورت راه دور",
@@ -495,7 +501,11 @@
     "day_short": "روز",
     "kernel": "هسته",
     "architecture": "معماری",
-    "lock_vault": "قفل خزانه"
+    "lock_vault": "قفل خزانه",
+    "vault_password": "رمز ورود خزانه",
+    "vault_password_detail": "هنگام باز شدن Vesper عبارت عبور بخواه. پیشنهاد می‌شود.",
+    "vault_password_off_detail": "هر کسی که به حساب کاربری این دستگاه دسترسی داشته باشد می‌تواند بدون عبارت عبور Vesper و سرورها و اطلاعات ورود ذخیره‌شده را باز کند. فایل خزانه با کلید دستگاهی که کنار آن ذخیره می‌شود رمزنگاری‌شده می‌ماند.",
+    "set_vault_password": "تنظیم عبارت عبور خزانه"
   },
   "ar": {
     "app_name": "Vesper VPS",
@@ -606,6 +616,7 @@
     "backup_password": "عبارة مرور النسخة (12 حرفًا فأكثر)",
     "repeat_password": "كرر عبارة المرور",
     "choose_file": "اختر ملفًا",
+    "choose_key_file": "اختيار ملف المفتاح",
     "working": "جارٍ العمل…",
     "battery": "البطارية والخلفية",
     "battery_detail": "في أجهزة Xiaomi / HyperOS أو أنظمة توفير الطاقة الصارمة، اسمح بنشاط الخلفية وأبقِ Vesper قيد التشغيل أثناء جلسات SSH. قد يوقف Android العملية رغم ذلك.",
@@ -625,7 +636,7 @@
     "disk": "القرص",
     "uptime": "مدة التشغيل",
     "load": "متوسط الحمل",
-    "metrics_detail": "مقاييس Linux للقراءة فقط، يتم تحديثها يدويًا.",
+    "metrics_detail": "مقاييس لينكس للقراءة فقط، تُحمَّل عند الفتح.",
     "local_port": "المنفذ المحلي",
     "remote_host": "المضيف البعيد",
     "remote_port": "المنفذ البعيد",
@@ -744,7 +755,11 @@
     "day_short": "يوم",
     "kernel": "النواة",
     "architecture": "المعمارية",
-    "lock_vault": "قفل الخزنة"
+    "lock_vault": "قفل الخزنة",
+    "vault_password": "كلمة مرور الخزنة",
+    "vault_password_detail": "اطلب عبارة مرور عند فتح Vesper. موصى به.",
+    "vault_password_off_detail": "يمكن لأي شخص يستطيع استخدام حساب هذا الجهاز فتح Vesper وخوادمه وبيانات الاعتماد المخزنة دون عبارة مرور. يبقى ملف الخزنة مشفرًا بمفتاح جهاز محفوظ بجانبه.",
+    "set_vault_password": "تعيين عبارة مرور الخزنة"
   },
   "de": {
     "app_name": "Vesper VPS",
@@ -855,6 +870,7 @@
     "backup_password": "Backup-Passphrase (12+ Zeichen)",
     "repeat_password": "Passphrase wiederholen",
     "choose_file": "Datei auswählen",
+    "choose_key_file": "Schlüsseldatei wählen",
     "working": "Wird bearbeitet…",
     "battery": "Akku und Hintergrund",
     "battery_detail": "Erlaube auf Xiaomi / HyperOS und bei aggressiver Akkuverwaltung Hintergrundaktivität. Android kann den Prozess trotzdem beenden.",
@@ -874,7 +890,7 @@
     "disk": "Datenträger",
     "uptime": "Betriebszeit",
     "load": "Durchschnittslast",
-    "metrics_detail": "Schreibgeschützte Linux-Metriken, manuell aktualisiert.",
+    "metrics_detail": "Linux-Metriken nur zum Lesen, werden beim Öffnen geladen.",
     "local_port": "Lokaler Port",
     "remote_host": "Remote-Host",
     "remote_port": "Remote-Port",
@@ -993,7 +1009,11 @@
     "day_short": "T.",
     "kernel": "Kernel",
     "architecture": "Architektur",
-    "lock_vault": "Tresor sperren"
+    "lock_vault": "Tresor sperren",
+    "vault_password": "Tresorpasswort",
+    "vault_password_detail": "Beim Öffnen von Vesper eine Passphrase verlangen. Empfohlen.",
+    "vault_password_off_detail": "Jede Person mit Zugriff auf dieses Gerätekonto kann Vesper sowie gespeicherte Hosts und Zugangsdaten ohne Passphrase öffnen. Die Tresordatei bleibt mit einem daneben gespeicherten Geräteschlüssel verschlüsselt.",
+    "set_vault_password": "Tresor-Passphrase festlegen"
   },
   "ru": {
     "app_name": "Vesper VPS",
@@ -1104,6 +1124,7 @@
     "backup_password": "Парольная фраза копии (12+ символов)",
     "repeat_password": "Повторите парольную фразу",
     "choose_file": "Выбрать файл",
+    "choose_key_file": "Выбрать файл ключа",
     "working": "Выполняется…",
     "battery": "Батарея и фон",
     "battery_detail": "На Xiaomi / HyperOS и устройствах с жёстким энергосбережением разрешите работу в фоне. Android всё же может остановить процесс.",
@@ -1123,7 +1144,7 @@
     "disk": "Диск",
     "uptime": "Время работы",
     "load": "Средняя нагрузка",
-    "metrics_detail": "Метрики Linux только для чтения, ручное обновление.",
+    "metrics_detail": "Метрики Linux только для чтения, загружаются при открытии.",
     "local_port": "Локальный порт",
     "remote_host": "Удалённый хост",
     "remote_port": "Удалённый порт",
@@ -1242,7 +1263,11 @@
     "day_short": "д",
     "kernel": "Ядро",
     "architecture": "Архитектура",
-    "lock_vault": "Verrouiller"
+    "lock_vault": "Verrouiller",
+    "vault_password": "Пароль хранилища",
+    "vault_password_detail": "Запрашивать парольную фразу при открытии Vesper. Рекомендуется.",
+    "vault_password_off_detail": "Любой, кто может пользоваться учётной записью этого устройства, сможет открыть Vesper, сохранённые хосты и учётные данные без парольной фразы. Файл хранилища остаётся зашифрованным ключом устройства, хранящимся рядом.",
+    "set_vault_password": "Задать парольную фразу хранилища"
   },
   "tr": {
     "app_name": "Vesper VPS",
@@ -1353,6 +1378,7 @@
     "backup_password": "Yedek parolası (12+ karakter)",
     "repeat_password": "Parolayı tekrarla",
     "choose_file": "Dosya seç",
+    "choose_key_file": "Anahtar dosyası seç",
     "working": "İşleniyor…",
     "battery": "Pil ve arka plan",
     "battery_detail": "Xiaomi / HyperOS veya agresif pil yönetiminde arka plana izin verin ve SSH sırasında Vesper açık kalsın. Android yine de işlemi durdurabilir.",
@@ -1372,7 +1398,7 @@
     "disk": "Disk",
     "uptime": "Çalışma süresi",
     "load": "Ortalama yük",
-    "metrics_detail": "Salt okunur Linux metrikleri, elle güncellenir.",
+    "metrics_detail": "Salt okunur Linux ölçümleri, açıldığında yüklenir.",
     "local_port": "Yerel port",
     "remote_host": "Uzak sunucu",
     "remote_port": "Uzak port",
@@ -1491,7 +1517,11 @@
     "day_short": "g",
     "kernel": "Çekirdek",
     "architecture": "Mimari",
-    "lock_vault": "Закрыть хранилище"
+    "lock_vault": "Закрыть хранилище",
+    "vault_password": "Kasa parolası",
+    "vault_password_detail": "Vesper açılırken parola iste. Önerilir.",
+    "vault_password_off_detail": "Bu cihaz hesabını kullanabilen herkes Vesper'ı ve kayıtlı sunucular ile kimlik bilgilerini parola olmadan açabilir. Kasa dosyası, yanında saklanan bir cihaz anahtarıyla şifreli kalır.",
+    "set_vault_password": "Kasa parolasını ayarla"
   },
   "fr": {
     "app_name": "Vesper VPS",
@@ -1602,6 +1632,7 @@
     "backup_password": "Phrase secrète (12 caractères ou plus)",
     "repeat_password": "Répéter la phrase secrète",
     "choose_file": "Choisir un fichier",
+    "choose_key_file": "Choisir un fichier de clé",
     "working": "Traitement…",
     "battery": "Batterie et arrière-plan",
     "battery_detail": "Sur Xiaomi / HyperOS et les gestionnaires agressifs, autorisez l’arrière-plan pendant les sessions SSH. Android peut toutefois arrêter le processus.",
@@ -1621,7 +1652,7 @@
     "disk": "Disque",
     "uptime": "Temps de fonctionnement",
     "load": "Charge moyenne",
-    "metrics_detail": "Métriques Linux en lecture seule, actualisées manuellement.",
+    "metrics_detail": "Métriques Linux en lecture seule, chargées à l'ouverture.",
     "local_port": "Port local",
     "remote_host": "Hôte distant",
     "remote_port": "Port distant",
@@ -1740,7 +1771,11 @@
     "day_short": "j",
     "kernel": "Noyau",
     "architecture": "Architecture",
-    "lock_vault": "Kilitle"
+    "lock_vault": "Kilitle",
+    "vault_password": "Mot de passe du coffre",
+    "vault_password_detail": "Demander une phrase secrète à l'ouverture de Vesper. Recommandé.",
+    "vault_password_off_detail": "Toute personne pouvant utiliser le compte de cet appareil peut ouvrir Vesper ainsi que les hôtes et identifiants enregistrés sans phrase secrète. Le fichier du coffre reste chiffré avec une clé d'appareil stockée à côté.",
+    "set_vault_password": "Définir la phrase secrète du coffre"
   },
   "zh": {
     "app_name": "Vesper VPS",
@@ -1851,6 +1886,7 @@
     "backup_password": "备份密码短语（至少 12 个字符）",
     "repeat_password": "重复密码短语",
     "choose_file": "选择文件",
+    "choose_key_file": "选择密钥文件",
     "working": "处理中…",
     "battery": "电池与后台",
     "battery_detail": "在小米 / HyperOS 或严格省电设备上允许后台活动，并在 SSH 会话期间保持 Vesper 运行。Android 仍可能终止进程。",
@@ -1870,7 +1906,7 @@
     "disk": "磁盘",
     "uptime": "运行时间",
     "load": "平均负载",
-    "metrics_detail": "只读 Linux 指标，手动刷新。",
+    "metrics_detail": "只读 Linux 指标，打开时加载。",
     "local_port": "本地端口",
     "remote_host": "远程主机",
     "remote_port": "远程端口",
@@ -1989,6 +2025,10 @@
     "day_short": "天",
     "kernel": "内核",
     "architecture": "架构",
-    "lock_vault": "锁定保险库"
+    "lock_vault": "锁定保险库",
+    "vault_password": "保险库密码",
+    "vault_password_detail": "打开 Vesper 时要求输入密码短语。推荐。",
+    "vault_password_off_detail": "任何能使用此设备账户的人都可以在没有密码短语的情况下打开 Vesper 及其保存的主机和凭据。保险库文件仍使用存储在其旁边的设备密钥加密。",
+    "set_vault_password": "设置保险库密码短语"
   }
 }

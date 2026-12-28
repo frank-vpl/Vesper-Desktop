@@ -72,12 +72,14 @@ pub(super) fn Sidebar() -> Element {
             }
             div { class: "sidefoot",
                 {nav("settings", "settings", None)}
-                button {
-                    class: "nav",
-                    title: "Ctrl / ⌘ + Shift + L",
-                    onclick: move |_| cx.request_lock(),
-                    Icon { name: "lock-keyhole" }
-                    "{cx.t(\"lock_vault\")}"
+                if cx.vault.read().preferences.vault_password {
+                    button {
+                        class: "nav",
+                        title: "Ctrl / ⌘ + Shift + L",
+                        onclick: move |_| cx.request_lock(),
+                        Icon { name: "lock-keyhole" }
+                        "{cx.t(\"lock_vault\")}"
+                    }
                 }
             }
         }

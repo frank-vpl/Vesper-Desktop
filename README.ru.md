@@ -7,6 +7,8 @@
 # Vesper VPS Desktop
 
 **Нативный настольный менеджер SSH и VPS для Windows, Linux и macOS — флот серверов, терминал, SFTP, туннели и зашифрованное хранилище учётных данных, без аккаунта и облака.**
+- Панель метрик Linux, загружающаяся при открытии, и кликабельная навигация по пути SFTP
+- Учётные данные с приватным ключом можно вставить или загрузить из файла ключа; пароль входа в хранилище можно отключить в настройках (по умолчанию включён)
 
 [![Latest release](https://img.shields.io/github/v/release/frank-vpl/Vesper-Desktop?style=for-the-badge&label=Latest%20release&color=101719)](https://github.com/frank-vpl/Vesper-Desktop/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/frank-vpl/Vesper-Desktop/total?style=for-the-badge&label=Downloads&color=73E2BE)](https://github.com/frank-vpl/Vesper-Desktop/releases)

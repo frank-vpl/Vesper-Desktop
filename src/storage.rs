@@ -55,10 +55,9 @@ fn encode(v: &Vault, h: &[u8], key: &Key) -> Result<Vec<u8>> {
     )?;
     Ok([h, &iv, &body, &tag].concat())
 }
-fn decode(data: &[u8], magic: &[u8], pass: &str) -> Result<(Vault, Key)> {
+fn decode_key(data: &[u8], magic: &[u8], k: &Key) -> Result<Vault> {
     let n = magic.len() + 16;
     ensure!(data.starts_with(magic) && data.len() > n + 28 && data.len() <= MAX + n + 28);
-    let k = derive(pass, &data[magic.len()..n], magic == BACKUP)?;
     let end = data.len() - 16;
     let json = Zeroizing::new(decrypt_aead(
         Cipher::aes_256_gcm(),
@@ -74,7 +73,20 @@ fn decode(data: &[u8], magic: &[u8], pass: &str) -> Result<(Vault, Key)> {
         v.pins.clear();
     }
     v.validate()?;
-    Ok((v, k))
+    Ok(v)
+}
+fn decode(data: &[u8], magic: &[u8], pass: &str) -> Result<(Vault, Key)> {
+    let n = magic.len() + 16;
+    ensure!(data.starts_with(magic) && data.len() > n + 28 && data.len() <= MAX + n + 28);
+    let k = derive(pass, &data[magic.len()..n], magic == BACKUP)?;
+    Ok((decode_key(data, magic, &k)?, k))
+}
+/// Sidecar holding the random device key while the vault password is disabled.
+fn key_file(file: &Path) -> PathBuf {
+    PathBuf::from(format!("{}.key", file.display()))
+}
+pub fn password_required(file: &Path) -> bool {
+    !key_file(file).exists()
 }
 fn read_bounded(r: impl Read) -> Result<Vec<u8>> {
     let mut data = Vec::new();
@@ -130,8 +142,11 @@ impl Store {
         Ok((store, v))
     }
     fn write(&self, v: &Vault, create: bool) -> Result<()> {
+        self.write_with(v, &self.header, &self.key, create)
+    }
+    fn write_with(&self, v: &Vault, header: &[u8], key: &Key, create: bool) -> Result<()> {
         let mut tmp = NamedTempFile::new_in(self.file.parent().unwrap())?;
-        tmp.write_all(&encode(v, &self.header, &self.key)?)?;
+        tmp.write_all(&encode(v, header, key)?)?;
         tmp.as_file().sync_all()?;
         if create {
             tmp.persist_noclobber(&self.file)?;
@@ -142,6 +157,71 @@ impl Store {
     }
     pub fn save(&self, v: &Vault) -> Result<()> {
         self.write(v, false)
+    }
+    /// Open without a passphrase using the device key stored beside the vault.
+    /// Only possible after the user disables the vault password in Settings.
+    pub fn open_auto(file: PathBuf) -> Result<(Store, Vault)> {
+        let dir = file.parent().unwrap();
+        std::fs::create_dir_all(dir)?;
+        let lock = OpenOptions::new()
+            .create(true)
+            .truncate(false)
+            .read(true)
+            .write(true)
+            .open(file.with_extension("lock"))?;
+        fs2::FileExt::try_lock_exclusive(&lock)?;
+        let raw = Zeroizing::new(std::fs::read(key_file(&file))?);
+        let decoded = Zeroizing::new(STANDARD.decode(raw.trim_ascii())?);
+        ensure!(decoded.len() == 32);
+        let mut key = Zeroizing::new([0; 32]);
+        key.copy_from_slice(&decoded);
+        let data = read_bounded(File::open(&file)?)?;
+        let v = decode_key(&data, DEVICE, &key)?;
+        ensure!(!v.preferences.vault_password);
+        Ok((
+            Store {
+                header: data[..DEVICE.len() + 16].to_vec(),
+                file,
+                key,
+                _lock: lock,
+            },
+            v,
+        ))
+    }
+    /// Switch between passphrase protection and the device key, re-encrypting
+    /// the vault in place. `None` disables the entry password (default on).
+    pub fn rekey(&mut self, v: &Vault, password: Option<&str>) -> Result<()> {
+        let header = header(DEVICE)?;
+        match password {
+            Some(pass) => {
+                ensure!(pass.chars().count() >= 12);
+                let key = derive(pass, &header[DEVICE.len()..], false)?;
+                self.write_with(v, &header, &key, false)?;
+                let _ = std::fs::remove_file(key_file(&self.file));
+                self.header = header;
+                self.key = key;
+            }
+            None => {
+                let mut key = Zeroizing::new([0; 32]);
+                rand_bytes(&mut key[..])?;
+                // Key file first: if anything fails afterwards, the old
+                // passphrase still opens the vault from the unlock form.
+                let path = key_file(&self.file);
+                let mut tmp = NamedTempFile::new_in(self.file.parent().unwrap())?;
+                tmp.write_all(STANDARD.encode(&key[..]).as_bytes())?;
+                tmp.as_file().sync_all()?;
+                #[cfg(unix)]
+                {
+                    use std::os::unix::fs::PermissionsExt;
+                    std::fs::set_permissions(tmp.path(), std::fs::Permissions::from_mode(0o600))?;
+                }
+                tmp.persist(&path)?;
+                self.write_with(v, &header, &key, false)?;
+                self.header = header;
+                self.key = key;
+            }
+        }
+        Ok(())
     }
 }
 pub fn export(file: &Path, mut v: Vault, password: &str) -> Result<()> {
@@ -232,6 +312,29 @@ mod tests {
         assert!(v.pins.is_empty());
         assert_eq!(v.groups, ["تهران"]);
         assert!(import(&f, "incorrect password").is_err());
+        Ok(())
+    }
+    #[test]
+    fn vault_password_toggle() -> Result<()> {
+        let tmp = tempfile::tempdir()?;
+        let f = tmp.path().join("v");
+        let (mut store, mut v) = Store::open(f.clone(), PASS, true)?;
+        assert!(password_required(&f));
+        v.preferences.vault_password = false;
+        store.rekey(&v, None)?;
+        assert!(!password_required(&f));
+        store.save(&v)?;
+        drop(store);
+        let (mut store, v) = Store::open_auto(f.clone())?;
+        assert!(!v.preferences.vault_password);
+        let mut v = v;
+        v.preferences.vault_password = true;
+        store.rekey(&v, Some("a brand new passphrase"))?;
+        assert!(password_required(&f));
+        drop(store);
+        assert!(Store::open_auto(f.clone()).is_err());
+        assert!(Store::open(f.clone(), PASS, false).is_err());
+        assert!(Store::open(f, "a brand new passphrase", false).is_ok());
         Ok(())
     }
     #[test]

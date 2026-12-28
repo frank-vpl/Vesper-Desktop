@@ -2,6 +2,20 @@
 
 All notable changes to Vesper VPS Desktop are documented here.
 
+## [0.2.0] - 2026-12-28
+
+### Added
+
+- SSH private-key credentials can be loaded from a key file as well as pasted.
+- Settings can disable the vault entry password (enabled by default); the vault then opens with a device key stored beside it, and re-enabling asks for a new passphrase.
+
+### Fixed
+
+- The native title bar now follows the light/dark appearance.
+- The SFTP current path is a clickable breadcrumb that no longer wraps vertically.
+- Metrics loads automatically when opened and shows the parsed dashboard (system summary, CPU/memory/disk gauges, load, processor, resources and network) like Android, keeping the last good sample on refresh errors.
+- The “Type a command” panel toggles closed when its button is clicked again.
+
 ## [0.1.0] - 2026-12-28
 
 ### Added

@@ -49,6 +49,37 @@ fn backup(mut cx: Cx, restore: bool, pass: Zeroizing<String>) {
         cx.busy.set(false);
     });
 }
+fn vault_password(mut cx: Cx, enable: bool, pass: Zeroizing<String>) {
+    let Some(store) = cx.store.write().take() else {
+        return;
+    };
+    let mut data = cx.vault.peek().clone();
+    data.preferences.vault_password = enable;
+    cx.busy.set(true);
+    spawn(async move {
+        // Return the store either way so a failure never strands the vault.
+        let result = worker(move || {
+            let mut store = store;
+            let r = store.rekey(&data, enable.then_some(pass.as_str()));
+            Ok((store, data, r))
+        })
+        .await;
+        cx.busy.set(false);
+        match result {
+            Ok((store, data, Ok(()))) => {
+                cx.store.set(Some(store));
+                cx.vault.set(data);
+                cx.show(Dialog::None);
+                cx.msg("success");
+            }
+            Ok((store, _, Err(_))) => {
+                cx.store.set(Some(store));
+                cx.msg("operation_failed");
+            }
+            Err(_) => cx.msg("operation_failed"),
+        }
+    });
+}
 fn confirm(mut cx: Cx, kind: &str, k: &str) -> bool {
     match kind {
         "lock" => cx.lock(),
@@ -237,6 +268,15 @@ fn submit(mut cx: Cx, d: Dialog, e: FormEvent) -> anyhow::Result<()> {
             cx.open(key);
             true
         }
+        Dialog::Vault(enable) => {
+            let pass = Zeroizing::new(value(&e, "pass"));
+            if enable && (pass.chars().count() < 12 || pass.as_str() != value(&e, "confirm")) {
+                cx.msg("Use matching passphrases of at least 12 characters.");
+                return Ok(());
+            }
+            vault_password(cx, enable, pass);
+            false
+        }
         Dialog::Backup(restore) => {
             let pass = Zeroizing::new(value(&e, "pass"));
             if !restore && (pass.chars().count() < 12 || pass.as_str() != value(&e, "confirm")) {
@@ -269,6 +309,8 @@ pub(super) fn Modal() -> Element {
             .unwrap_or("PASSWORD".into())
     });
     let mut show = use_signal(|| false);
+    let mut secret_text = use_signal(String::new);
+    let mut key_file = use_signal(String::new);
     let (title, action) = match &d {
         Dialog::None => return rsx! {},
         Dialog::Host(h) => (
@@ -308,6 +350,14 @@ pub(super) fn Modal() -> Element {
             },
         ),
         Dialog::Backup(r) => (if *r { "restore" } else { "backup" }, "choose_file"),
+        Dialog::Vault(enable) => (
+            if *enable {
+                "set_vault_password"
+            } else {
+                "vault_password"
+            },
+            "confirm",
+        ),
         Dialog::Public(_) => ("Public key", "close"),
         Dialog::Run(_) => ("snippets", "confirm"),
     };
@@ -450,6 +500,47 @@ pub(super) fn Modal() -> Element {
                                         dir: "ltr",
                                         spellcheck: "false",
                                         placeholder: "-----BEGIN OPENSSH PRIVATE KEY-----",
+                                        value: "{secret_text}",
+                                        oninput: move |e| secret_text.set(e.value()),
+                                    }
+                                }
+                                div { class: "line",
+                                    Button {
+                                        variant: Outline,
+                                        onclick: move |_| {
+                                            spawn(async move {
+                                                if let Some(file) =
+                                                    rfd::AsyncFileDialog::new().pick_file().await
+                                                {
+                                                    let path = file.path().to_owned();
+                                                    let name = path
+                                                        .file_name()
+                                                        .map(|n| n.to_string_lossy().into_owned())
+                                                        .unwrap_or_default();
+                                                    match std::fs::read(&path) {
+                                                        Ok(bytes)
+                                                            if bytes.len() <= 65536
+                                                                && String::from_utf8(bytes.clone())
+                                                                    .is_ok_and(|t| {
+                                                                        t.contains("PRIVATE KEY-----")
+                                                                    }) =>
+                                                        {
+                                                            secret_text.set(
+                                                                String::from_utf8(bytes)
+                                                                    .unwrap_or_default(),
+                                                            );
+                                                            key_file.set(name);
+                                                        }
+                                                        _ => cx.msg("operation_failed"),
+                                                    }
+                                                }
+                                            });
+                                        },
+                                        Icon { name: "folder-open" }
+                                        "{cx.t(\"choose_key_file\")}"
+                                    }
+                                    if !key_file.read().is_empty() {
+                                        code { dir: "ltr", "{key_file}" }
                                     }
                                 }
                                 label {
@@ -536,6 +627,32 @@ pub(super) fn Modal() -> Element {
                                         required: true,
                                     }
                                 }
+                            }
+                        },
+                        Dialog::Vault(enable) => rsx! {
+                            if enable {
+                                p { "{cx.t(\"vault_password_detail\")}" }
+                                label {
+                                    "{cx.t(\"passphrase\")}"
+                                    input {
+                                        r#type: "password",
+                                        autocomplete: "new-password",
+                                        name: "pass",
+                                        required: true,
+                                        placeholder: "12 or more characters",
+                                    }
+                                }
+                                label {
+                                    "{cx.t(\"repeat_password\")}"
+                                    input {
+                                        r#type: "password",
+                                        autocomplete: "new-password",
+                                        name: "confirm",
+                                        required: true,
+                                    }
+                                }
+                            } else {
+                                p { "{cx.t(\"vault_password_off_detail\")}" }
                             }
                         },
                         Dialog::Confirm(k, _) => rsx! {

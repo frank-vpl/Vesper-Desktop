@@ -49,12 +49,14 @@
 - Full terminal sessions with output search, command-history autocomplete that can be disabled, snippets and 43 themes
 - SFTP directory browsing and search, folder creation, multi-file upload and download with progress and cancel
 - Rename, copy, move and delete remote files and folders with confirmation for destructive actions
-- On-demand Linux metrics for distribution, kernel, architecture, uptime, CPU, load, memory, swap, disk and network
+- Linux metrics dashboard that loads when opened: distribution, kernel, architecture, uptime, CPU/memory/disk gauges, load average, processor, resources and network rates
+- SFTP with a clickable path breadcrumb
 - Local TCP SSH port forwarding added and removed while connected
 
 ### Vault, backup and privacy
 
-- Local vault protected by a passphrase of at least 12 characters; reusable passwords and private keys stay encrypted at rest
+- Local vault protected by a passphrase of at least 12 characters by default; the entry password can be disabled in Settings, after which a device key stored beside the vault opens it
+- Private-key credentials can be pasted or loaded from a key file; reusable passwords and private keys stay encrypted at rest
 - RSA key generation with a copyable public key, plus password and private-key credentials
 - Passphrase-protected encrypted backup export and restore, including import of an Android Vesper backup
 - Hide-IP masking in host lists, optional secure-screen content protection and vault locking
@@ -87,7 +89,7 @@ Get the latest build from [GitHub Releases](https://github.com/frank-vpl/Vesper-
 ## Getting started
 
 1. **Download** the build for your platform from the [latest release](https://github.com/frank-vpl/Vesper-Desktop/releases/latest).
-2. **Create your vault** with a local passphrase of at least 12 characters and keep it safe — it cannot be recovered.
+2. **Create your vault** with a local passphrase of at least 12 characters and keep it safe — it cannot be recovered. You can later disable the entry password in Settings if you prefer opening straight away.
 3. **Add a credential and host**, then independently verify the SHA-256 host fingerprint on first connection before accepting it.
 
 ## Project status

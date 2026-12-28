@@ -334,6 +334,17 @@ pub(super) fn Settings() -> Element {
                         Icon { name: "shield-check" }
                         "{cx.t(\"security\")}"
                     }
+                    button {
+                        class: "setting",
+                        role: "switch",
+                        "aria-checked": p.vault_password,
+                        onclick: move |_| cx.show(Dialog::Vault(!p.vault_password)),
+                        "{cx.t(\"vault_password\")}"
+                        span { class: if p.vault_password { "toggle on" } else { "toggle" },
+                            i {}
+                        }
+                    }
+                    p { "{cx.t(\"vault_password_detail\")}" }
                     p { "{cx.t(\"backup_detail\")}" }
                     for (r, ico, label) in [(false, "upload", "backup"), (true, "download", "restore")] {
                         Button {

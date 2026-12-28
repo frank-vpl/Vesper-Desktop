@@ -7,6 +7,8 @@
 # Vesper VPS Desktop
 
 **适用于 Windows、Linux 和 macOS 的原生桌面 SSH 与 VPS 管理器——服务器舰队、终端、SFTP、隧道和加密凭据保险库，无需账户，无需云服务。**
+- 打开时自动加载的 Linux 指标仪表盘，以及可点击的 SFTP 路径面包屑
+- 私钥凭据可粘贴或从密钥文件加载；保险库入口密码可在设置中禁用（默认启用）
 
 [![Latest release](https://img.shields.io/github/v/release/frank-vpl/Vesper-Desktop?style=for-the-badge&label=Latest%20release&color=101719)](https://github.com/frank-vpl/Vesper-Desktop/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/frank-vpl/Vesper-Desktop/total?style=for-the-badge&label=Downloads&color=73E2BE)](https://github.com/frank-vpl/Vesper-Desktop/releases)

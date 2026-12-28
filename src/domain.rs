@@ -188,6 +188,7 @@ pub struct Preferences {
     pub palette: String,
     pub hide_ip: bool,
     pub autocomplete: bool,
+    pub vault_password: bool,
 }
 impl Default for Preferences {
     fn default() -> Self {
@@ -202,6 +203,7 @@ impl Default for Preferences {
             palette: "VESPER_DARK".into(),
             hide_ip: true,
             autocomplete: true,
+            vault_password: true,
         }
     }
 }
