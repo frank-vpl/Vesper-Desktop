@@ -1,0 +1,12 @@
+[Desktop Entry]
+Name=Vesper VPS
+GenericName=SSH and VPS manager
+GenericName[fa]=مدیر SSH و VPS
+Comment=SSH terminal, SFTP, metrics and tunnels by Hossein Pira
+Comment[fa]=ترمینال SSH، SFTP، Metrics و تونل از Hossein Pira
+Exec=vesper-desktop
+Icon=vesper-desktop
+Type=Application
+Categories=Network;RemoteAccess;System;
+Terminal=false
+StartupNotify=true

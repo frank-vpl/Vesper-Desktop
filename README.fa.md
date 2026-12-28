@@ -73,9 +73,14 @@
 
 | Build |  |
 | --- | --- |
-| **Windows x64** | نصب‌کننده یا ZIP قابل حمل برای ویندوز 64 بیتی |
-| **Linux x86_64** | tar.gz قابل حمل برای لینوکس 64 بیتی؛ کتابخانه‌های GTK و WebKitGTK لازم‌اند |
-| **macOS Universal** | DMG یا ZIP شامل Apple Silicon و Intel |
+| **Windows x64 Setup** | نصب‌کننده با میانبر اختیاری دسکتاپ برای ویندوز 64 بیتی |
+| **Windows x64 Portable** | ZIP قابل حمل برای ویندوز 64 بیتی |
+| **Linux x86_64 AppImage** | AppImage قابل حمل برای لینوکس 64 بیتی |
+| **Linux x86_64 .deb** | بستهٔ Debian و Ubuntu |
+| **Linux x86_64 .rpm** | بستهٔ Fedora و RHEL و openSUSE |
+| **Linux x86_64 .tar.gz** | آرشیو قابل حمل؛ کتابخانه‌های GTK و WebKitGTK لازم‌اند |
+| **macOS Universal .dmg** | ایمیج دیسک شامل Apple Silicon و Intel |
+| **macOS Universal .zip** | ZIP شامل برنامهٔ Universal |
 
 > پیش از نصب، دانلود را با `SHA256SUMS.txt` منتشرشده همراه هر ریلیز بررسی کنید.
 

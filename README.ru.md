@@ -73,9 +73,14 @@
 
 | Build |  |
 | --- | --- |
-| **Windows x64** | Установщик или переносимый ZIP для 64-битной Windows |
-| **Linux x86_64** | Переносимый tar.gz для 64-битного Linux; нужны библиотеки GTK/WebKitGTK |
-| **macOS Universal** | DMG или ZIP с Apple Silicon (ARM64) и Intel (x86_64) |
+| **Windows x64 Setup** | Установщик с необязательным ярлыком на рабочем столе для 64-битной Windows |
+| **Windows x64 Portable** | Переносимый ZIP для 64-битной Windows |
+| **Linux x86_64 AppImage** | Переносимый AppImage для 64-битного Linux |
+| **Linux x86_64 .deb** | Пакет Debian/Ubuntu |
+| **Linux x86_64 .rpm** | Пакет Fedora/RHEL/openSUSE |
+| **Linux x86_64 .tar.gz** | Переносимый архив; нужны библиотеки GTK/WebKitGTK |
+| **macOS Universal .dmg** | Образ диска с Apple Silicon (ARM64) и Intel (x86_64) |
+| **macOS Universal .zip** | ZIP с Universal-приложением |
 
 > Перед установкой сверьте загрузку с `SHA256SUMS.txt`, публикуемым с каждым релизом.
 

@@ -30,3 +30,5 @@ bash packaging/macos/package.sh
 ```
 
 The script builds x86_64 and ARM64, combines them with `lipo`, ad-hoc signs the app and creates a DMG.
+
+Release packaging produces Windows setup/portable, Linux x86_64 AppImage/.deb/.rpm/.tar.gz, macOS Universal .dmg/.zip and `SHA256SUMS.txt` — 9 assets, without a source ZIP.

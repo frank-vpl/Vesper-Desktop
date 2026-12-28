@@ -73,9 +73,14 @@ Get the latest build from [GitHub Releases](https://github.com/frank-vpl/Vesper-
 
 | Build |  |
 | --- | --- |
-| **Windows x64** | Setup installer or portable ZIP for 64-bit Windows |
-| **Linux x86_64** | Portable tar.gz for 64-bit Linux; GTK/WebKitGTK runtime libraries are required |
-| **macOS Universal** | DMG or ZIP containing both Apple Silicon (ARM64) and Intel (x86_64) |
+| **Windows x64 Setup** | Installer with optional desktop shortcut for 64-bit Windows |
+| **Windows x64 Portable** | Portable ZIP for 64-bit Windows |
+| **Linux x86_64 AppImage** | Portable AppImage for 64-bit Linux |
+| **Linux x86_64 .deb** | Debian/Ubuntu package |
+| **Linux x86_64 .rpm** | Fedora/RHEL/openSUSE package |
+| **Linux x86_64 .tar.gz** | Portable archive; GTK/WebKitGTK runtime libraries are required |
+| **macOS Universal .dmg** | Disk image containing Apple Silicon (ARM64) and Intel (x86_64) |
+| **macOS Universal .zip** | ZIP containing the Universal app |
 
 > Verify your download against `SHA256SUMS.txt` published with each release before installing.
 

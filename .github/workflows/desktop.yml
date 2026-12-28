@@ -46,16 +46,40 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update
-          sudo apt-get install -y libwebkit2gtk-4.1-dev libgtk-3-dev libssl-dev libxdo-dev libayatana-appindicator3-dev libdbus-1-dev
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libgtk-3-dev libssl-dev libxdo-dev libayatana-appindicator3-dev libdbus-1-dev imagemagick squashfs-tools file rpm
       - name: Test
         run: cargo test --locked
       - name: Build Linux x86_64
         if: runner.os == 'Linux'
         run: |
           cargo build --release --locked
-          mkdir -p dist/Vesper-Desktop
-          cp target/release/vesper-desktop LICENSE assets/*-LICENSE dist/Vesper-Desktop/
-          tar czf "Vesper-Desktop-${VERSION}-linux-x86_64.tar.gz" -C dist Vesper-Desktop
+          app=stage/linux
+          mkdir -p "$app/usr/bin" "$app/usr/share/applications" "$app/usr/share/icons/hicolor/256x256/apps" "$app/usr/share/doc/vesper-desktop"
+          cp target/release/vesper-desktop "$app/usr/bin/"
+          cp packaging/linux/vesper-desktop.desktop "$app/usr/share/applications/"
+          convert assets/vesper.png -resize 256x256 "$app/usr/share/icons/hicolor/256x256/apps/vesper-desktop.png"
+          cp LICENSE assets/*-LICENSE "$app/usr/share/doc/vesper-desktop/"
+          cp packaging/linux/AppRun "$app/AppRun"
+          chmod +x "$app/AppRun" "$app/usr/bin/vesper-desktop"
+          cp "$app/usr/share/icons/hicolor/256x256/apps/vesper-desktop.png" "$app/vesper-desktop.png"
+          cp packaging/linux/vesper-desktop.desktop "$app/vesper-desktop.desktop"
+          ln -sf vesper-desktop.png "$app/.DirIcon"
+          file "$app/usr/bin/vesper-desktop" | grep -E 'ELF 64-bit.*x86-64'
+          tar czf "Vesper-Desktop-${VERSION}-linux-x86_64.tar.gz" -C stage linux
+          curl --fail --location --retry 3 -o /tmp/nfpm.tar.gz https://github.com/goreleaser/nfpm/releases/download/v2.49.2/nfpm_2.49.2_Linux_x86_64.tar.gz
+          echo '494554fc9105c0bcea5c5e8e6cb9b4ac155ff5b22f27501c9e9e8d8803ca1c15  /tmp/nfpm.tar.gz' | sha256sum -c -
+          tar xzf /tmp/nfpm.tar.gz -C /tmp nfpm
+          /tmp/nfpm package --config packaging/linux/nfpm.yaml --packager deb --target "Vesper-Desktop-${VERSION}-linux-x86_64.deb"
+          /tmp/nfpm package --config packaging/linux/nfpm.yaml --packager rpm --target "Vesper-Desktop-${VERSION}-linux-x86_64.rpm"
+          dpkg-deb --info "Vesper-Desktop-${VERSION}-linux-x86_64.deb" | grep -E 'Package: vesper-desktop|Architecture: amd64'
+          rpm -qip "Vesper-Desktop-${VERSION}-linux-x86_64.rpm" | grep -E 'Name *: vesper-desktop|Architecture: x86_64'
+          curl --fail --location --retry 3 -o /tmp/appimagetool https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage
+          chmod +x /tmp/appimagetool
+          ARCH=x86_64 /tmp/appimagetool --appimage-extract-and-run "$app" "Vesper-Desktop-${VERSION}-linux-x86_64.AppImage"
+          chmod +x "Vesper-Desktop-${VERSION}-linux-x86_64.AppImage"
+          "./Vesper-Desktop-${VERSION}-linux-x86_64.AppImage" --appimage-extract usr/bin/vesper-desktop >/dev/null
+          cmp "$app/usr/bin/vesper-desktop" squashfs-root/usr/bin/vesper-desktop
+          rm -rf squashfs-root
       - name: Build Windows x64
         if: runner.os == 'Windows'
         shell: pwsh
@@ -78,6 +102,9 @@ jobs:
         with:
           name: Vesper-Desktop-${{ matrix.name }}
           path: |
+            Vesper-Desktop-*.AppImage
+            Vesper-Desktop-*.deb
+            Vesper-Desktop-*.rpm
             Vesper-Desktop-*.tar.gz
             Vesper-Desktop-*.exe
             Vesper-Desktop-*.zip
@@ -101,8 +128,12 @@ jobs:
           cargo_version="$(grep -m1 '^version=' Cargo.toml | cut -d'"' -f2)"
           test "$version" = "$cargo_version"
           cd dist
-          sha256sum Vesper-Desktop-* > SHA256SUMS.txt
-          cat SHA256SUMS.txt
+          expected="Vesper-Desktop-$version-windows-x64-setup.exe Vesper-Desktop-$version-windows-x64-portable.zip Vesper-Desktop-$version-linux-x86_64.AppImage Vesper-Desktop-$version-linux-x86_64.deb Vesper-Desktop-$version-linux-x86_64.rpm Vesper-Desktop-$version-linux-x86_64.tar.gz Vesper-Desktop-$version-macos-universal.dmg Vesper-Desktop-$version-macos-universal.zip"
+          for f in $expected; do test -s "$f" || { echo "Missing $f"; ls -l; exit 1; }; done
+          test "$(find . -maxdepth 1 -type f | wc -l)" -eq 8
+          sha256sum $expected > SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+          ls -lh
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -116,6 +147,6 @@ jobs:
 
           Highlights: fleet management, multiple SSH terminal sessions, SFTP with rename/copy/move/delete, Linux metrics, local TCP tunnels, encrypted vault and Android-compatible encrypted backups, 43 terminal themes, hide-IP masking and 8 languages including Persian/Arabic RTL.
 
-          Windows builds are unsigned and macOS builds are ad-hoc signed. Verify downloads with SHA256SUMS.txt.
+          Downloads: Windows x64 setup and portable ZIP; Linux x86_64 AppImage, .deb, .rpm and .tar.gz; macOS Universal .dmg and .zip; plus SHA256SUMS.txt (9 assets, no source ZIP). Windows builds are unsigned and macOS builds are ad-hoc signed and not notarized. Verify downloads with SHA256SUMS.txt.
           EOF
           gh release create "v$version" dist/* --target "$GITHUB_SHA" --title "Vesper VPS Desktop $version" --notes-file /tmp/release-notes.md --latest

@@ -73,9 +73,14 @@
 
 | Build |  |
 | --- | --- |
-| **Windows x64** | 64 位 Windows 安装程序或便携 ZIP |
-| **Linux x86_64** | 64 位 Linux 便携 tar.gz；需要 GTK/WebKitGTK 运行库 |
-| **macOS Universal** | 同时包含 Apple Silicon（ARM64）和 Intel（x86_64）的 DMG 或 ZIP |
+| **Windows x64 Setup** | 64 位 Windows 安装程序，可选桌面快捷方式 |
+| **Windows x64 Portable** | 64 位 Windows 便携 ZIP |
+| **Linux x86_64 AppImage** | 64 位 Linux 便携 AppImage |
+| **Linux x86_64 .deb** | Debian/Ubuntu 软件包 |
+| **Linux x86_64 .rpm** | Fedora/RHEL/openSUSE 软件包 |
+| **Linux x86_64 .tar.gz** | 便携归档；需要 GTK/WebKitGTK 运行库 |
+| **macOS Universal .dmg** | 包含 Apple Silicon（ARM64）和 Intel（x86_64）的磁盘映像 |
+| **macOS Universal .zip** | 包含 Universal 应用的 ZIP |
 
 > 安装前请使用每个版本附带的 `SHA256SUMS.txt` 验证下载。
 

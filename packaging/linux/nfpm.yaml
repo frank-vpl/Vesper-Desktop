@@ -1,0 +1,43 @@
+name: vesper-desktop
+arch: amd64
+platform: linux
+version: 0.1.0
+section: net
+maintainer: Hossein Pira
+vendor: Hossein Pira
+description: Native desktop SSH and VPS manager with terminal, SFTP, metrics, tunnels and an encrypted credential vault
+homepage: https://github.com/frank-vpl/Vesper-Desktop
+license: GPL-3.0-only
+contents:
+  - src: stage/linux/usr/bin/vesper-desktop
+    dst: /usr/bin/vesper-desktop
+    file_info:
+      mode: 0755
+  - src: stage/linux/usr/share/applications/vesper-desktop.desktop
+    dst: /usr/share/applications/vesper-desktop.desktop
+  - src: stage/linux/usr/share/icons/hicolor/256x256/apps/vesper-desktop.png
+    dst: /usr/share/icons/hicolor/256x256/apps/vesper-desktop.png
+  - src: stage/linux/usr/share/doc/vesper-desktop/
+    dst: /usr/share/doc/vesper-desktop
+    type: tree
+overrides:
+  deb:
+    depends:
+      - libc6 (>= 2.35)
+      - libwebkit2gtk-4.1-0
+      - libgtk-3-0
+      - libssl3
+      - libxdo3
+      - libayatana-appindicator3-1
+      - libdbus-1-3
+      - ca-certificates
+  rpm:
+    depends:
+      - glibc >= 2.35
+      - webkit2gtk4.1
+      - gtk3
+      - openssl-libs
+      - libxdo
+      - libayatana-appindicator-gtk3
+      - dbus-libs
+      - ca-certificates

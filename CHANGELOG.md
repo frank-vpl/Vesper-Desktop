@@ -13,3 +13,4 @@ All notable changes to Vesper VPS Desktop are documented here.
 - On-demand Linux server metrics and local TCP SSH port forwarding.
 - Encrypted local vault, RSA key generation and Android-compatible encrypted backup import/export.
 - 43 terminal themes, hide-IP masking and 8 interface languages including Persian/Arabic RTL.
+- Release outputs: Windows setup/portable, Linux AppImage/.deb/.rpm/.tar.gz, macOS Universal .dmg/.zip and SHA256SUMS.
