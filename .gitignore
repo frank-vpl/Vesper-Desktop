@@ -1,0 +1,7 @@
+/target
+*.dmg
+*.exe
+*.tar.gz
+*.zip
+SHA256SUMS.txt
+Vesper VPS.app/

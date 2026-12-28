@@ -1,0 +1,16 @@
+name: Bug report
+description: Report a reproducible problem
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes: {label: Vesper version, placeholder: 0.1.0}
+    validations: {required: true}
+  - type: input
+    id: os
+    attributes: {label: Operating system and architecture, placeholder: Windows 11 x64}
+    validations: {required: true}
+  - type: textarea
+    id: details
+    attributes: {label: What happened?, description: Do not include passwords, private keys or real server addresses.}
+    validations: {required: true}

@@ -1,0 +1,346 @@
+{
+  "VESPER_DARK": [
+    "Vesper Dark",
+    "#141629",
+    "#43CB92",
+    "#3AD895",
+    "#1B1F34",
+    "#A8B1CA"
+  ],
+  "VESPER_LIGHT": [
+    "Vesper Light",
+    "#F4F7F4",
+    "#17352B",
+    "#008A68",
+    "#E2EFE8",
+    "#6B7F78"
+  ],
+  "MINT": [
+    "Mint",
+    "#0A1112",
+    "#B2F3D0",
+    "#34D399",
+    "#12201F",
+    "#6E8B84"
+  ],
+  "AMBER": [
+    "Amber",
+    "#1D1710",
+    "#FFCF85",
+    "#F59E0B",
+    "#2A2115",
+    "#9A7B52"
+  ],
+  "ICE": [
+    "Ice",
+    "#101A2D",
+    "#C1DFFF",
+    "#38BDF8",
+    "#17263F",
+    "#7186A3"
+  ],
+  "PAPER": [
+    "Paper",
+    "#F4F2E9",
+    "#263D36",
+    "#0F766E",
+    "#E7E2D2",
+    "#7A7D6E"
+  ],
+  "DRACULA": [
+    "Dracula",
+    "#282A36",
+    "#F8F8F2",
+    "#BD93F9",
+    "#343746",
+    "#6272A4"
+  ],
+  "MONOKAI": [
+    "Monokai",
+    "#272822",
+    "#F8F8F2",
+    "#A6E22E",
+    "#34352D",
+    "#75715E"
+  ],
+  "NORD_DARK": [
+    "Nord Dark",
+    "#2E3440",
+    "#D8DEE9",
+    "#88C0D0",
+    "#3B4252",
+    "#7B88A1"
+  ],
+  "NORD_LIGHT": [
+    "Nord Light",
+    "#ECEFF4",
+    "#2E3440",
+    "#5E81AC",
+    "#D8DEE9",
+    "#7B88A1"
+  ],
+  "SOLARIZED_DARK": [
+    "Solarized Dark",
+    "#002B36",
+    "#93A1A1",
+    "#2AA198",
+    "#073642",
+    "#586E75"
+  ],
+  "SOLARIZED_LIGHT": [
+    "Solarized Light",
+    "#FDF6E3",
+    "#657B83",
+    "#268BD2",
+    "#EEE8D5",
+    "#93A1A1"
+  ],
+  "CATPPUCCIN_MOCHA": [
+    "Catppuccin Mocha",
+    "#1E1E2E",
+    "#CDD6F4",
+    "#CBA6F7",
+    "#313244",
+    "#7F849C"
+  ],
+  "CATPPUCCIN_LATTE": [
+    "Catppuccin Latte",
+    "#EFF1F5",
+    "#4C4F69",
+    "#8839EF",
+    "#DCE0E8",
+    "#8C8FA1"
+  ],
+  "TOKYO_NIGHT": [
+    "Tokyo Night",
+    "#1A1B26",
+    "#C0CAF5",
+    "#7AA2F7",
+    "#24283B",
+    "#565F89"
+  ],
+  "GRUVBOX_DARK": [
+    "Gruvbox Dark",
+    "#282828",
+    "#EBDBB2",
+    "#B8BB26",
+    "#3C3836",
+    "#928374"
+  ],
+  "GRUVBOX_LIGHT": [
+    "Gruvbox Light",
+    "#FBF1C7",
+    "#3C3836",
+    "#79740E",
+    "#EBDBB2",
+    "#928374"
+  ],
+  "ONE_DARK": [
+    "One Dark",
+    "#282C34",
+    "#ABB2BF",
+    "#61AFEF",
+    "#333842",
+    "#5C6370"
+  ],
+  "ONE_LIGHT": [
+    "One Light",
+    "#FAFAFA",
+    "#383A42",
+    "#4078F2",
+    "#EAEBEC",
+    "#A0A1A7"
+  ],
+  "EVERFOREST_DARK": [
+    "Everforest Dark",
+    "#2D353B",
+    "#D3C6AA",
+    "#A7C080",
+    "#374247",
+    "#859289"
+  ],
+  "EVERFOREST_LIGHT": [
+    "Everforest Light",
+    "#FDF6E3",
+    "#5C6A72",
+    "#8DA101",
+    "#F4F0D9",
+    "#939F91"
+  ],
+  "KANAGAWA": [
+    "Kanagawa Wave",
+    "#1F1F28",
+    "#DCD7BA",
+    "#7E9CD8",
+    "#2A2A37",
+    "#727169"
+  ],
+  "KANAGAWA_DRAGON": [
+    "Kanagawa Dragon",
+    "#181616",
+    "#C5C9C5",
+    "#8BA4B0",
+    "#282727",
+    "#625E5A"
+  ],
+  "FLEXOKI_DARK": [
+    "Flexoki Dark",
+    "#100F0F",
+    "#CECDC3",
+    "#879A39",
+    "#1C1B1A",
+    "#878580"
+  ],
+  "FLEXOKI_LIGHT": [
+    "Flexoki Light",
+    "#FFFCF0",
+    "#100F0F",
+    "#66800B",
+    "#F2F0E5",
+    "#6F6E69"
+  ],
+  "AURA": [
+    "Aura",
+    "#15141B",
+    "#EDECEE",
+    "#A277FF",
+    "#211F2B",
+    "#6D6A7A"
+  ],
+  "NIGHT_OWL": [
+    "Night Owl",
+    "#011627",
+    "#D6DEEB",
+    "#82AAFF",
+    "#0B2942",
+    "#637777"
+  ],
+  "LIGHT_OWL": [
+    "Light Owl",
+    "#FBFBFB",
+    "#403F53",
+    "#4876D6",
+    "#F0F0F0",
+    "#989FB1"
+  ],
+  "CYBERPUNK": [
+    "Cyberpunk Scarlet",
+    "#12060A",
+    "#FFE3EC",
+    "#FF2E63",
+    "#2A0E18",
+    "#9B5C72"
+  ],
+  "HACKER_RED": [
+    "Hacker Red",
+    "#160404",
+    "#FFD7D7",
+    "#FF2222",
+    "#2B0808",
+    "#9C5A5A"
+  ],
+  "AUBERGINE": [
+    "Aubergine",
+    "#2A0A2E",
+    "#F3E8FF",
+    "#C084FC",
+    "#3D1745",
+    "#9A7CA8"
+  ],
+  "OCEAN": [
+    "Ocean",
+    "#0B2A5B",
+    "#EAF6FF",
+    "#38BDF8",
+    "#123A73",
+    "#7FA8C9"
+  ],
+  "GRASS": [
+    "Grass",
+    "#14532D",
+    "#ECFDF5",
+    "#4ADE80",
+    "#1B6B3A",
+    "#86B89A"
+  ],
+  "PRO": [
+    "Pro",
+    "#000000",
+    "#F2F2F2",
+    "#34C759",
+    "#1C1C1E",
+    "#8E8E93"
+  ],
+  "RED_SANDS": [
+    "Red Sands",
+    "#7F1D1D",
+    "#FFF7ED",
+    "#FDBA74",
+    "#991B1B",
+    "#D6A08A"
+  ],
+  "ATOM_DARK": [
+    "Atom One Dark",
+    "#282C34",
+    "#ABB2BF",
+    "#98C379",
+    "#333842",
+    "#5C6370"
+  ],
+  "ATOM_LIGHT": [
+    "Atom One Light",
+    "#FAFAFA",
+    "#383A42",
+    "#50A14F",
+    "#EAEBEC",
+    "#A0A1A7"
+  ],
+  "HALLOWEEN": [
+    "Halloween",
+    "#1D0B2E",
+    "#FFF1E6",
+    "#F97316",
+    "#2E1547",
+    "#9A7CA8"
+  ],
+  "DIWALI": [
+    "Diwali",
+    "#2B1055",
+    "#FFF7E6",
+    "#F59E0B",
+    "#3B1D6E",
+    "#B8A6D9"
+  ],
+  "MAN_PAGE": [
+    "Man Page",
+    "#FEF9C3",
+    "#1C1917",
+    "#16A34A",
+    "#FDE68A",
+    "#78716C"
+  ],
+  "NOVEL": [
+    "Novel",
+    "#FAF3E3",
+    "#4A2C2A",
+    "#2F855A",
+    "#F1E4C3",
+    "#9C7B6B"
+  ],
+  "PEACH": [
+    "Peach Fresh",
+    "#FFE5D4",
+    "#5B2A1E",
+    "#EA580C",
+    "#FFD6BA",
+    "#A87C6B"
+  ],
+  "DARK_1984": [
+    "1984 Dark",
+    "#0B1026",
+    "#E8EAF6",
+    "#00E5FF",
+    "#151B3D",
+    "#7986CB"
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "UBUNTU": [
+    "Ubuntu",
+    "U",
+    "#E95420"
+  ],
+  "DEBIAN": [
+    "Debian",
+    "D",
+    "#D70A53"
+  ],
+  "FEDORA": [
+    "Fedora",
+    "f",
+    "#3C6EB4"
+  ],
+  "CENTOS": [
+    "CentOS",
+    "C",
+    "#932279"
+  ],
+  "ROCKY": [
+    "Rocky Linux",
+    "R",
+    "#10B981"
+  ],
+  "ALMA": [
+    "AlmaLinux",
+    "A",
+    "#EB5D38"
+  ],
+  "RHEL": [
+    "Red Hat",
+    "RH",
+    "#EE0000"
+  ],
+  "ARCH": [
+    "Arch Linux",
+    "▲",
+    "#1793D1"
+  ],
+  "ALPINE": [
+    "Alpine Linux",
+    "A",
+    "#0D597F"
+  ],
+  "OPENSUSE": [
+    "openSUSE",
+    "S",
+    "#73BA25"
+  ],
+  "KALI": [
+    "Kali Linux",
+    "K",
+    "#557C94"
+  ],
+  "MINT": [
+    "Linux Mint",
+    "M",
+    "#87CF3E"
+  ],
+  "ORACLE": [
+    "Oracle Linux",
+    "O",
+    "#F80000"
+  ],
+  "AMAZON": [
+    "Amazon Linux",
+    "a",
+    "#F59E0B"
+  ],
+  "GENTOO": [
+    "Gentoo",
+    "G",
+    "#9675B4"
+  ],
+  "NIXOS": [
+    "NixOS",
+    "N",
+    "#5277C3"
+  ],
+  "FREEBSD": [
+    "FreeBSD",
+    "B",
+    "#AB2B28"
+  ],
+  "OPENBSD": [
+    "OpenBSD",
+    "O",
+    "#E4B52E"
+  ],
+  "WINDOWS": [
+    "Windows",
+    "⊞",
+    "#0078D4"
+  ],
+  "MACOS": [
+    "macOS",
+    "⌘",
+    "#8794AC"
+  ],
+  "ANDROID": [
+    "Android",
+    "A",
+    "#3DDC84"
+  ],
+  "ROUTER": [
+    "Router / network",
+    "⇄",
+    "#7758C5"
+  ],
+  "LINUX": [
+    "Linux",
+    "L",
+    "#E6A832"
+  ],
+  "OTHER": [
+    "Other / unknown",
+    "›_",
+    "#607D8B"
+  ]
+}

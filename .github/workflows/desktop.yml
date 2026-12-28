@@ -1,0 +1,121 @@
+name: Desktop
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      release:
+        description: Publish a GitHub release from this run
+        required: true
+        type: boolean
+        default: false
+      version:
+        description: Release version without v prefix
+        required: true
+        default: 0.1.0
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: ${{ matrix.name }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            name: Windows x64
+          - os: ubuntu-22.04
+            name: Linux x86_64
+          - os: macos-15
+            name: macOS Universal
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: ${{ matrix.os }}
+      - name: Version
+        shell: bash
+        run: echo "VERSION=$(grep -m1 '^version=' Cargo.toml | cut -d'"' -f2)" >> "$GITHUB_ENV"
+      - name: Linux dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libgtk-3-dev libssl-dev libxdo-dev libayatana-appindicator3-dev libdbus-1-dev
+      - name: Test
+        run: cargo test --locked
+      - name: Build Linux x86_64
+        if: runner.os == 'Linux'
+        run: |
+          cargo build --release --locked
+          mkdir -p dist/Vesper-Desktop
+          cp target/release/vesper-desktop LICENSE assets/*-LICENSE dist/Vesper-Desktop/
+          tar czf "Vesper-Desktop-${VERSION}-linux-x86_64.tar.gz" -C dist Vesper-Desktop
+      - name: Build Windows x64
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          choco install nsis -y --no-progress
+          cargo build --release --locked
+          & "C:\Program Files (x86)\NSIS\makensis.exe" packaging/windows/setup.nsi
+          Move-Item Vesper-Setup.exe "Vesper-Desktop-$env:VERSION-windows-x64-setup.exe"
+          New-Item -ItemType Directory portable | Out-Null
+          Copy-Item target/release/vesper-desktop.exe,LICENSE,assets/*-LICENSE portable/
+          Compress-Archive portable/* "Vesper-Desktop-$env:VERSION-windows-x64-portable.zip"
+      - name: Build macOS Universal
+        if: runner.os == 'macOS'
+        run: |
+          bash packaging/macos/package.sh
+          lipo -verify_arch arm64 x86_64 "Vesper VPS.app/Contents/MacOS/vesper-desktop"
+          mv Vesper.dmg "Vesper-Desktop-${VERSION}-macos-universal.dmg"
+          ditto -c -k --sequesterRsrc --keepParent "Vesper VPS.app" "Vesper-Desktop-${VERSION}-macos-universal.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Vesper-Desktop-${{ matrix.name }}
+          path: |
+            Vesper-Desktop-*.tar.gz
+            Vesper-Desktop-*.exe
+            Vesper-Desktop-*.zip
+            Vesper-Desktop-*.dmg
+          if-no-files-found: error
+
+  release:
+    if: github.event_name == 'workflow_dispatch' && inputs.release
+    needs: build
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Verify version and checksums
+        shell: bash
+        run: |
+          version="${{ inputs.version }}"
+          cargo_version="$(grep -m1 '^version=' Cargo.toml | cut -d'"' -f2)"
+          test "$version" = "$cargo_version"
+          cd dist
+          sha256sum Vesper-Desktop-* > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          version="${{ inputs.version }}"
+          cat > /tmp/release-notes.md <<EOF
+          ## Vesper VPS Desktop $version
+
+          First public desktop release for Windows x64, Linux x86_64 and macOS Universal (Apple Silicon + Intel).
+
+          Highlights: fleet management, multiple SSH terminal sessions, SFTP with rename/copy/move/delete, Linux metrics, local TCP tunnels, encrypted vault and Android-compatible encrypted backups, 43 terminal themes, hide-IP masking and 8 languages including Persian/Arabic RTL.
+
+          Windows builds are unsigned and macOS builds are ad-hoc signed. Verify downloads with SHA256SUMS.txt.
+          EOF
+          gh release create "v$version" dist/* --target "$GITHUB_SHA" --title "Vesper VPS Desktop $version" --notes-file /tmp/release-notes.md --latest
