@@ -35,6 +35,17 @@
 - **8 languages** — English, Persian and Arabic with RTL, Simplified Chinese, Russian, Turkish, German and French
 - **43 terminal themes** — light and dark palettes with live appearance settings and hide-IP masking for host lists
 
+## Screenshots
+
+|  |  |
+| --- | --- |
+| ![Fleet in dark theme](docs/screenshots/fleet-dark.jpg) | ![SSH terminal in dark theme](docs/screenshots/terminal-dark.jpg) |
+| **Fleet — dark** | **Terminal — dark** |
+| ![SFTP file manager](docs/screenshots/sftp.jpg) | ![Linux metrics dashboard](docs/screenshots/metrics.jpg) |
+| **SFTP file manager** | **Metrics dashboard** |
+| ![Fleet in light theme](docs/screenshots/fleet-light.jpg) | ![Full-screen terminal in light theme](docs/screenshots/terminal-light.jpg) |
+| **Fleet — light** | **Terminal — light** |
+
 ## Features
 
 ### Fleet and connection

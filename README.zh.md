@@ -37,6 +37,17 @@
 - **8 种语言**——英语、波斯语和阿拉伯语 RTL、简体中文、俄语、土耳其语、德语和法语
 - **43 个终端主题**——明暗配色、实时外观设置和服务器列表 IP 隐藏
 
+## 截图
+
+|  |  |
+| --- | --- |
+| ![深色主题的主机列表](docs/screenshots/fleet-dark.jpg) | ![深色主题的 SSH 终端](docs/screenshots/terminal-dark.jpg) |
+| **主机列表 — 深色** | **终端 — 深色** |
+| ![SFTP 文件管理器](docs/screenshots/sftp.jpg) | ![Linux 指标面板](docs/screenshots/metrics.jpg) |
+| **SFTP 文件管理器** | **指标面板** |
+| ![浅色主题的主机列表](docs/screenshots/fleet-light.jpg) | ![浅色主题的全屏终端](docs/screenshots/terminal-light.jpg) |
+| **主机列表 — 浅色** | **终端 — 浅色** |
+
 ## 功能
 
 ### 服务器与连接
